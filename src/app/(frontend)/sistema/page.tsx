@@ -4,8 +4,8 @@ import { ListaAgenda } from '@/components/ListaAgenda'
 import { MarcoBlanche } from '@/components/MarcoBlanche'
 import { TarjetaLibro } from '@/components/TarjetaLibro'
 import { TituloSeccion } from '@/components/TituloSeccion'
-import { libros } from '@/content/libros'
 import { eventosDeMuestra } from '@/content/muestra'
+import { obtenerLibros } from '@/lib/datos'
 
 export const metadata: Metadata = {
   title: 'Sistema de diseño',
@@ -39,7 +39,12 @@ const colores = [
   },
 ]
 
-export default function Sistema() {
+// Las tarjetas de ejemplo usan los libros del panel.
+export const dynamic = 'force-dynamic'
+
+export default async function Sistema() {
+  const libros = await obtenerLibros()
+
   return (
     <div className="mx-auto max-w-pagina px-6 pt-12 md:pt-20">
       <header className="mx-auto max-w-lectura text-center">

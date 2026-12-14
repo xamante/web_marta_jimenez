@@ -1,25 +1,25 @@
 /**
- * Contenido de los libros, copiado de la web anterior y de la biografía.
- * En la fase del panel de administración pasará a gestionarse desde Payload.
+ * Contenido inicial de los libros, copiado de la web anterior y de la biografía.
+ * Solo se usa para la primera carga del panel (`pnpm seed`); después manda el panel.
  */
-export type Libro = {
+type Portada = { archivo: string }
+
+export type LibroInicial = {
   slug: string
   titulo: string
   genero?: string
   editorial: string
   anio: number
-  portada: { src: string; ancho: number; alto: number }
+  portada: Portada
   entradilla?: string
   cita?: { texto: string; autor: string }
   premios?: string[]
   sinopsis?: string[]
   enlaces?: { etiqueta: string; url: string }[]
-  /** Vídeo de la presentación del libro. */
   presentacion?: { texto: string; url: string }
 }
 
-/** Antologías y libros colectivos en los que participa. */
-export type Colaboracion = {
+export type ColaboracionInicial = {
   titulo: string
   editorial?: string
   anio: number
@@ -27,23 +27,23 @@ export type Colaboracion = {
   url?: string
 }
 
-export type Traduccion = {
+export type TraduccionInicial = {
   titulo: string
   idioma: string
   editorial?: string
   /** Título original, cuando está confirmado. */
   original?: string
-  portada: { src: string; ancho: number; alto: number }
+  portada: Portada
   url?: string
 }
 
-export const libros: Libro[] = [
+export const libros: LibroInicial[] = [
   {
     slug: 'un-matrimonio',
     titulo: 'Un matrimonio',
     editorial: 'Alfaguara',
     anio: 2027,
-    portada: { src: '/img/libros/un-matrimonio.jpg', ancho: 886, alto: 1400 },
+    portada: { archivo: 'un-matrimonio.jpg' },
   },
   {
     slug: 'oxigeno',
@@ -51,7 +51,7 @@ export const libros: Libro[] = [
     genero: 'No ficción',
     editorial: 'Alfaguara',
     anio: 2026,
-    portada: { src: '/img/libros/oxigeno.jpg', ancho: 886, alto: 1400 },
+    portada: { archivo: 'oxigeno.jpg' },
     entradilla:
       'El libro más personal de la última revelación literaria española. Una poderosa historia real sobre la vida, el amor, la muerte y la literatura.',
     cita: {
@@ -86,7 +86,7 @@ export const libros: Libro[] = [
     genero: 'Relatos',
     editorial: 'Sexto Piso',
     anio: 2023,
-    portada: { src: '/img/libros/no-todo-el-mundo.jpg', ancho: 919, alto: 1400 },
+    portada: { archivo: 'no-todo-el-mundo.jpg' },
     entradilla: 'Una visión caleidoscópica del amor que nace y muere en la gran ciudad.',
     cita: {
       texto:
@@ -125,7 +125,7 @@ export const libros: Libro[] = [
     genero: 'Novela',
     editorial: 'Sexto Piso',
     anio: 2021,
-    portada: { src: '/img/libros/los-nombres-propios.jpg', ancho: 897, alto: 1400 },
+    portada: { archivo: 'los-nombres-propios.jpg' },
     cita: {
       texto:
         'Con hondura y verdad, Marta Jiménez Serrano nos relata el camino de la infancia a la primera juventud. Preciosa',
@@ -161,7 +161,7 @@ export const libros: Libro[] = [
     genero: 'Poesía',
     editorial: 'Rialp',
     anio: 2021,
-    portada: { src: '/img/libros/la-edad-ligera.jpg', ancho: 937, alto: 1400 },
+    portada: { archivo: 'la-edad-ligera.jpg' },
     cita: {
       texto:
         'Por la lograda síntesis de frescura y profundidad, sostenida por un ritmo cautivador, que es herencia de la tradición y, a la vez, propuesta novedosa',
@@ -184,7 +184,7 @@ export const libros: Libro[] = [
   },
 ]
 
-export const colaboraciones: Colaboracion[] = [
+export const colaboraciones: ColaboracionInicial[] = [
   {
     titulo: 'Una navidad así',
     anio: 2024,
@@ -207,28 +207,24 @@ export const colaboraciones: Colaboracion[] = [
   },
 ]
 
-export const traducciones: Traduccion[] = [
+export const traducciones: TraduccionInicial[] = [
   {
     titulo: 'I nomi propri',
     idioma: 'Italiano',
     editorial: 'Giulio Perrone Editore',
     original: 'Los nombres propios',
-    portada: { src: '/img/libros/i-nomi-propri.jpg', ancho: 932, alto: 1400 },
+    portada: { archivo: 'i-nomi-propri.jpg' },
     url: 'https://www.giulioperroneditore.com/prodotto/i-nomi-propri/',
   },
   {
     titulo: 'Questa volta sarà diverso',
     idioma: 'Italiano',
     editorial: 'La Nuova Frontiera',
-    portada: { src: '/img/libros/questa-volta-sara-diverso.jpg', ancho: 934, alto: 1400 },
+    portada: { archivo: 'questa-volta-sara-diverso.jpg' },
   },
   {
     titulo: 'L’età leggera',
     idioma: 'Italiano',
-    portada: { src: '/img/libros/l-eta-leggera.jpg', ancho: 962, alto: 1400 },
+    portada: { archivo: 'l-eta-leggera.jpg' },
   },
 ]
-
-export function buscarLibro(slug: string): Libro | undefined {
-  return libros.find((libro) => libro.slug === slug)
-}

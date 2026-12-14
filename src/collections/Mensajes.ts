@@ -12,6 +12,8 @@ export const Mensajes: CollectionConfig = {
     plural: 'Mensajes',
   },
   admin: {
+    hideAPIURL: true,
+    group: 'Administración',
     useAsTitle: 'nombre',
     defaultColumns: ['nombre', 'email', 'createdAt'],
     description: 'Mensajes recibidos desde el formulario de contacto de la web.',

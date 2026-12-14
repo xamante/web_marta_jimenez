@@ -5,15 +5,30 @@ import { CabeceraPagina } from '@/components/CabeceraPagina'
 import { ListaPiezas } from '@/components/ListaPiezas'
 import { TarjetaLibro } from '@/components/TarjetaLibro'
 import { TituloSeccion } from '@/components/TituloSeccion'
-import { colaboraciones, libros, traducciones } from '@/content/libros'
+import { obtenerColaboraciones, obtenerLibros, obtenerTraducciones } from '@/lib/datos'
 
-export const metadata: Metadata = {
-  title: 'Libros',
-  description:
-    'Los libros de Marta Jiménez Serrano: Un matrimonio, Oxígeno, No todo el mundo, Los nombres propios y La edad ligera.',
+// Lee del panel en cada visita (con caché).
+export const dynamic = 'force-dynamic'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const titulos = (await obtenerLibros()).map((libro) => libro.titulo)
+  const lista = new Intl.ListFormat('es', { type: 'conjunction' }).format(titulos)
+
+  return {
+    title: 'Libros',
+    description: titulos.length
+      ? `Los libros de Marta Jiménez Serrano: ${lista}.`
+      : 'Los libros de Marta Jiménez Serrano.',
+  }
 }
 
-export default function Libros() {
+export default async function Libros() {
+  const [libros, traducciones, colaboraciones] = await Promise.all([
+    obtenerLibros(),
+    obtenerTraducciones(),
+    obtenerColaboraciones(),
+  ])
+
   return (
     <>
       <CabeceraPagina titulo="Libros" />
@@ -38,14 +53,16 @@ export default function Libros() {
           {traducciones.map((traduccion) => {
             const contenido = (
               <>
-                <Image
-                  alt={`Cubierta de ${traduccion.titulo}`}
-                  className="portada"
-                  height={traduccion.portada.alto}
-                  sizes="(min-width: 40rem) 12rem, 44vw"
-                  src={traduccion.portada.src}
-                  width={traduccion.portada.ancho}
-                />
+                {traduccion.portada ? (
+                  <Image
+                    alt={`Cubierta de ${traduccion.titulo}`}
+                    className="portada"
+                    height={traduccion.portada.alto}
+                    sizes="(min-width: 40rem) 12rem, 44vw"
+                    src={traduccion.portada.src}
+                    width={traduccion.portada.ancho}
+                  />
+                ) : null}
                 <h3 className="mt-5 text-[1.15rem] text-carmin">{traduccion.titulo}</h3>
                 <p className="mt-1 text-[0.9rem] italic text-tinta">
                   {[traduccion.idioma, traduccion.editorial].filter(Boolean).join(', ')}

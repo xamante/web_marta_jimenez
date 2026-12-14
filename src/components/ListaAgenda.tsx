@@ -1,28 +1,35 @@
-export type Evento = {
-  /** Fecha y hora en formato ISO 8601. */
-  fecha: string
-  titulo: string
-  ciudad: string
-  lugar: string
-  enlace?: string
+import type { Evento } from '@/lib/tipos'
+
+/** Formatos de fecha en la hora local del lugar donde se celebra cada evento. */
+const formatosPorZona = new Map<string, ReturnType<typeof crearFormatos>>()
+
+function crearFormatos(zona: string) {
+  return {
+    dia: new Intl.DateTimeFormat('es-ES', { day: 'numeric', timeZone: zona }),
+    mes: new Intl.DateTimeFormat('es-ES', { month: 'short', timeZone: zona }),
+    anio: new Intl.DateTimeFormat('es-ES', { year: 'numeric', timeZone: zona }),
+    hora: new Intl.DateTimeFormat('es-ES', { hour: 'numeric', minute: '2-digit', timeZone: zona }),
+  }
 }
 
-const zona = 'Europe/Madrid'
-const formatoDia = new Intl.DateTimeFormat('es-ES', { day: 'numeric', timeZone: zona })
-const formatoMes = new Intl.DateTimeFormat('es-ES', { month: 'short', timeZone: zona })
-const formatoAnio = new Intl.DateTimeFormat('es-ES', { year: 'numeric', timeZone: zona })
-const formatoHora = new Intl.DateTimeFormat('es-ES', {
-  hour: 'numeric',
-  minute: '2-digit',
-  timeZone: zona,
-})
+function formatosDe(zona: string) {
+  let formatos = formatosPorZona.get(zona)
+
+  if (!formatos) {
+    formatos = crearFormatos(zona)
+    formatosPorZona.set(zona, formatos)
+  }
+
+  return formatos
+}
 
 export function ListaAgenda({ eventos }: { eventos: Evento[] }) {
   return (
     <ol className="border-t border-papel/70">
       {eventos.map((evento) => {
         const fecha = new Date(evento.fecha)
-        const mes = formatoMes.format(fecha).replace('.', '')
+        const formato = formatosDe(evento.zona)
+        const mes = formato.mes.format(fecha).replace('.', '')
 
         return (
           <li
@@ -31,16 +38,16 @@ export function ListaAgenda({ eventos }: { eventos: Evento[] }) {
           >
             <time className="flex flex-col" dateTime={evento.fecha}>
               <span className="font-titulo text-[2rem] leading-none text-carmin [font-variant-numeric:lining-nums]">
-                {formatoDia.format(fecha)}
+                {formato.dia.format(fecha)}
               </span>
               <span className="versalitas mt-1">
-                {mes} {formatoAnio.format(fecha)}
+                {mes} {formato.anio.format(fecha)}
               </span>
             </time>
             <div>
               <h3 className="text-[1.25rem]">{evento.titulo}</h3>
               <p className="mt-1 italic">
-                {evento.ciudad}, {evento.lugar}, {formatoHora.format(fecha)} h
+                {evento.ciudad}, {evento.lugar}, {formato.hora.format(fecha)} h
               </p>
             </div>
             {evento.enlace ? (

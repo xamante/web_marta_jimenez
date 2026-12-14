@@ -5,15 +5,15 @@ import { ListaAgenda } from '@/components/ListaAgenda'
 import { MarcoBlanche } from '@/components/MarcoBlanche'
 import { TarjetaLibro } from '@/components/TarjetaLibro'
 import { TituloSeccion } from '@/components/TituloSeccion'
-import { proximosEventos } from '@/content/agenda'
-import { libros } from '@/content/libros'
+import { obtenerAgenda, obtenerLibros } from '@/lib/datos'
 
-// La portada se regenera cada hora para que la agenda esté al día.
-export const revalidate = 3600
+// Lee del panel en cada visita (con caché), así la agenda y los libros están siempre al día.
+export const dynamic = 'force-dynamic'
 
-export default function Inicio() {
-  const ultimo = libros[0]
-  const proximos = proximosEventos().slice(0, 3)
+export default async function Inicio() {
+  const [libros, agenda] = await Promise.all([obtenerLibros(), obtenerAgenda()])
+  const ultimo = libros.at(0)
+  const proximos = agenda.proximos.slice(0, 3)
 
   return (
     <>
@@ -26,22 +26,32 @@ export default function Inicio() {
               <br />
               Jiménez Serrano
             </p>
-            <h1 className="mt-[14cqw] text-[clamp(1.8rem,10cqw,3rem)] leading-[1.05] text-carmin">
-              {ultimo.titulo}
-            </h1>
-            <p className="mt-5 italic">
-              {ultimo.editorial}, {ultimo.anio}
-            </p>
+            {ultimo ? (
+              <>
+                <h1 className="mt-[14cqw] text-[clamp(1.8rem,10cqw,3rem)] leading-[1.05] text-carmin">
+                  {ultimo.titulo}
+                </h1>
+                <p className="mt-5 italic">
+                  {[ultimo.editorial, ultimo.anio].filter(Boolean).join(', ')}
+                </p>
+              </>
+            ) : (
+              <h1 className="mt-[14cqw] text-[clamp(1.8rem,10cqw,3rem)] leading-[1.05] text-carmin">
+                Escritora
+              </h1>
+            )}
             <p aria-hidden="true" className="mt-auto font-titulo text-[2rem] italic leading-none">
               mjs
             </p>
           </div>
         </MarcoBlanche>
-        <p className="mt-8 text-center">
-          <Link className="boton" href={`/libros/${ultimo.slug}`}>
-            El último libro
-          </Link>
-        </p>
+        {ultimo ? (
+          <p className="mt-8 text-center">
+            <Link className="boton" href={`/libros/${ultimo.slug}`}>
+              El último libro
+            </Link>
+          </p>
+        ) : null}
       </section>
 
       {/* Presentación */}
