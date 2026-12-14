@@ -9,14 +9,26 @@ import './styles.css'
 
 import { Cabecera } from '@/components/Cabecera'
 import { Pie } from '@/components/Pie'
+import { nombreSitio, urlSitio } from '@/lib/sitio'
+
+const descripcion =
+  'Página oficial de la escritora Marta Jiménez Serrano: libros, agenda, cursos de escritura y textos.'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(urlSitio),
   title: {
-    default: 'Marta Jiménez Serrano',
-    template: '%s · Marta Jiménez Serrano',
+    default: nombreSitio,
+    template: `%s · ${nombreSitio}`,
   },
-  description:
-    'Página oficial de la escritora Marta Jiménez Serrano: libros, agenda, cursos de escritura y textos.',
+  description: descripcion,
+  openGraph: {
+    type: 'website',
+    locale: 'es_ES',
+    siteName: nombreSitio,
+    title: nombreSitio,
+    description: descripcion,
+    images: [{ url: '/img/marta/despacho.jpg', width: 1125, height: 1500 }],
+  },
 }
 
 export const viewport: Viewport = {

@@ -51,6 +51,7 @@ export function ListaAgenda({ eventos }: { eventos: Evento[] }) {
                 target="_blank"
               >
                 Más información
+                <span className="sr-only">: {evento.titulo}</span>
               </a>
             ) : null}
           </li>

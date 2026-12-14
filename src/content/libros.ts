@@ -14,6 +14,27 @@ export type Libro = {
   premios?: string[]
   sinopsis?: string[]
   enlaces?: { etiqueta: string; url: string }[]
+  /** Vídeo de la presentación del libro. */
+  presentacion?: { texto: string; url: string }
+}
+
+/** Antologías y libros colectivos en los que participa. */
+export type Colaboracion = {
+  titulo: string
+  editorial?: string
+  anio: number
+  descripcion?: string
+  url?: string
+}
+
+export type Traduccion = {
+  titulo: string
+  idioma: string
+  editorial?: string
+  /** Título original, cuando está confirmado. */
+  original?: string
+  portada: { src: string; ancho: number; alto: number }
+  url?: string
 }
 
 export const libros: Libro[] = [
@@ -53,6 +74,11 @@ export const libros: Libro[] = [
         url: 'https://www.penguinlibros.com/es/libro-de-biografias/438355-libro-oxigeno-9788420453996',
       },
     ],
+    presentacion: {
+      texto:
+        'Presentación de Oxígeno en el Espacio Fundación Telefónica, en conversación con Nerea Pérez de las Heras.',
+      url: 'https://www.youtube.com/watch?v=071j0yk0KeE',
+    },
   },
   {
     slug: 'no-todo-el-mundo',
@@ -87,6 +113,11 @@ export const libros: Libro[] = [
         url: 'https://mcusercontent.com/fe865215d4f127b9457560177/files/8e14bd5e-a323-8011-11bd-bdbd447195f2/Adelanto_No_todo_el_mundo.pdf',
       },
     ],
+    presentacion: {
+      texto:
+        'Presentación de No todo el mundo en el Espacio Fundación Telefónica, en conversación con la artista Coco Dávez.',
+      url: 'https://www.youtube.com/watch?v=TgJLOGKy73U',
+    },
   },
   {
     slug: 'los-nombres-propios',
@@ -118,6 +149,11 @@ export const libros: Libro[] = [
         url: 'https://sextopiso.es/esp/item/572/2/los-nombres-propios',
       },
     ],
+    presentacion: {
+      texto:
+        'Presentación de Los nombres propios en el Espacio Fundación Telefónica, en conversación con la escritora Elvira Lindo.',
+      url: 'https://www.youtube.com/watch?v=nul6iNqqFU4',
+    },
   },
   {
     slug: 'la-edad-ligera',
@@ -145,6 +181,51 @@ export const libros: Libro[] = [
         url: 'https://www.rialp.com/libro/la-edad-ligera_119314/',
       },
     ],
+  },
+]
+
+export const colaboraciones: Colaboracion[] = [
+  {
+    titulo: 'Una navidad así',
+    anio: 2024,
+    descripcion: 'Libro colectivo',
+  },
+  {
+    titulo: 'El gran libro de los pájaros',
+    editorial: 'Blackie Books',
+    anio: 2023,
+    descripcion: 'Antología',
+    url: 'https://blackiebooks.org/catalogo/el-gran-libro-de-los-pajaros/',
+  },
+  {
+    titulo: 'Querida Theresa',
+    editorial: 'Ediciones Comisura',
+    anio: 2022,
+    descripcion:
+      'Un archivo fotográfico de finales del siglo XIX sorprendentemente olvidado. Querida Theresa parte de su hallazgo para escribir cinco textos de ficción.',
+    url: 'https://edicionescomisura.com/producto/querida-theresa/',
+  },
+]
+
+export const traducciones: Traduccion[] = [
+  {
+    titulo: 'I nomi propri',
+    idioma: 'Italiano',
+    editorial: 'Giulio Perrone Editore',
+    original: 'Los nombres propios',
+    portada: { src: '/img/libros/i-nomi-propri.jpg', ancho: 932, alto: 1400 },
+    url: 'https://www.giulioperroneditore.com/prodotto/i-nomi-propri/',
+  },
+  {
+    titulo: 'Questa volta sarà diverso',
+    idioma: 'Italiano',
+    editorial: 'La Nuova Frontiera',
+    portada: { src: '/img/libros/questa-volta-sara-diverso.jpg', ancho: 934, alto: 1400 },
+  },
+  {
+    titulo: 'L’età leggera',
+    idioma: 'Italiano',
+    portada: { src: '/img/libros/l-eta-leggera.jpg', ancho: 962, alto: 1400 },
   },
 ]
 

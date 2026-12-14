@@ -1,9 +1,11 @@
 import Link from 'next/link'
 
+import { EnlaceMenu } from '@/components/EnlaceMenu'
+
 const enlaces = [
-  { href: '/#libros', texto: 'Libros' },
-  { href: '/#agenda', texto: 'Agenda' },
-  { href: '/#cursos', texto: 'Cursos' },
+  { href: '/libros', texto: 'Libros' },
+  { href: '/agenda', texto: 'Agenda' },
+  { href: '/cursos', texto: 'Cursos' },
   { href: '/textos', texto: 'Textos' },
   { href: '/charlas', texto: 'Charlas' },
   { href: '/sobre-mi', texto: 'Sobre mí' },
@@ -23,9 +25,7 @@ export function Cabecera() {
           <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1 md:gap-x-7">
             {enlaces.map((enlace) => (
               <li key={enlace.href}>
-                <Link className="versalitas enlace-discreto" href={enlace.href}>
-                  {enlace.texto}
-                </Link>
+                <EnlaceMenu href={enlace.href}>{enlace.texto}</EnlaceMenu>
               </li>
             ))}
           </ul>
