@@ -223,6 +223,38 @@
     margin-top: 0;
   }
 
+  /* Texto escrito en el editor del panel: presentación de cursos y lecciones. */
+  .texto-rico > * + * {
+    margin-top: 1.1em;
+  }
+
+  .texto-rico h2 {
+    margin-top: 2em;
+    font-size: 1.6rem;
+  }
+
+  .texto-rico h3 {
+    margin-top: 1.6em;
+    font-size: 1.3rem;
+  }
+
+  .texto-rico ul,
+  .texto-rico ol {
+    padding-left: 1.4em;
+  }
+
+  .texto-rico ul {
+    list-style: disc;
+  }
+
+  .texto-rico ol {
+    list-style: decimal;
+  }
+
+  .texto-rico li + li {
+    margin-top: 0.35em;
+  }
+
   .aparecer {
     animation: aparecer 600ms ease both;
   }

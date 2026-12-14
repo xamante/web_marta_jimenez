@@ -4,6 +4,8 @@ import config from '@payload-config'
 import { headers } from 'next/headers'
 import { getPayload } from 'payload'
 
+import { direccionDe, superaElLimite } from '@/lib/limite'
+
 export type EstadoContacto = {
   estado: 'inicial' | 'enviado' | 'error'
   aviso?: string
@@ -14,25 +16,6 @@ export type EstadoContacto = {
 const LIMITE_MENSAJE = 5000
 const ENVIOS_POR_HORA = 5
 const UNA_HORA = 60 * 60 * 1000
-
-// Freno sencillo contra envíos en ráfaga desde una misma dirección.
-const enviosPorDireccion = new Map<string, number[]>()
-
-function superaElLimite(direccion: string): boolean {
-  const ahora = Date.now()
-  const recientes = (enviosPorDireccion.get(direccion) ?? []).filter(
-    (momento) => ahora - momento < UNA_HORA,
-  )
-
-  if (recientes.length >= ENVIOS_POR_HORA) {
-    enviosPorDireccion.set(direccion, recientes)
-    return true
-  }
-
-  recientes.push(ahora)
-  enviosPorDireccion.set(direccion, recientes)
-  return false
-}
 
 function texto(datos: FormData, campo: string): string {
   const valor = datos.get(campo)
@@ -72,10 +55,7 @@ export async function enviarMensaje(
     return { estado: 'error', errores, valores }
   }
 
-  const cabeceras = await headers()
-  const direccion = cabeceras.get('x-forwarded-for')?.split(',')[0]?.trim() || 'desconocida'
-
-  if (superaElLimite(direccion)) {
+  if (superaElLimite(`contacto:${direccionDe(await headers())}`, ENVIOS_POR_HORA, UNA_HORA)) {
     return {
       estado: 'error',
       aviso: 'Has enviado varios mensajes seguidos. Inténtalo de nuevo más tarde.',

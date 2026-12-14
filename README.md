@@ -56,13 +56,17 @@ La web queda en `http://localhost:3000` y el panel en `http://localhost:3000/adm
 
 ### Lo que se edita en el panel
 
-| Sección del panel              | Dónde se ve                                     |
-| ------------------------------ | ----------------------------------------------- |
-| Agenda                         | `/agenda` y la portada                          |
-| Libros                         | `/libros`, cada ficha y el destacado de portada |
-| Traducciones                   | `/libros` y la ficha del libro original         |
-| Antologías y libros colectivos | `/libros`                                       |
-| Imágenes                       | Cubiertas de libros y traducciones              |
+| Sección del panel              | Dónde se ve                                        |
+| ------------------------------ | -------------------------------------------------- |
+| Agenda                         | `/agenda` y la portada                             |
+| Libros                         | `/libros`, cada ficha y el destacado de portada    |
+| Traducciones                   | `/libros` y la ficha del libro original            |
+| Antologías y libros colectivos | `/libros`                                          |
+| Imágenes                       | Cubiertas de libros y traducciones                 |
+| Cursos                         | `/cursos`, la página de cada curso y sus lecciones |
+| Matrículas y ventas            | Quién tiene acceso a qué curso                     |
+| Alumnado                       | Cuentas creadas en `/cuenta/registro`              |
+| Documentos                     | PDFs de las lecciones                              |
 
 - **Al guardar, la web se actualiza sola.** Las consultas de `src/lib/datos.ts` se guardan en caché y los hooks de `src/hooks/revalidar.ts` la caducan con cada cambio.
 - **Agenda.** Cada evento lleva la hora local y la zona horaria del lugar. Los eventos pasan solos al archivo al llegar su fecha.
@@ -70,6 +74,26 @@ La web queda en `http://localhost:3000` y el panel en `http://localhost:3000/adm
 - **Roles.** La autora gestiona el contenido, los mensajes y su propia cuenta. El técnico, además, crea usuarios y cambia sus roles.
 
 El contenido inicial y sus cubiertas están en `src/seed` y solo sirven para la primera carga.
+
+### Cursos
+
+Los cursos son grabados, de compra única y sin caducidad. Cada curso tiene presentación, precio y un programa de módulos y lecciones; una lección puede llevar vídeo, texto y un PDF.
+
+- **Qué es público.** El catálogo, la presentación, el precio y los títulos del programa. El contenido de una lección solo se entrega a quien tiene matrícula activa, salvo las lecciones marcadas como «de muestra». La comprobación se hace siempre en el servidor (`src/lib/cursos.ts`), y la API pública no devuelve vídeo, texto ni PDF de las lecciones de pago.
+- **Cuentas.** El alumnado se registra en `/cuenta/registro`, confirma su correo y entra en `/cuenta`, donde ve sus cursos y compras, cambia la contraseña y puede borrar su cuenta. Son cuentas distintas de las del panel y no dan ningún permiso en él (`src/access/index.ts`). Cinco intentos fallidos bloquean la cuenta diez minutos.
+- **Compra.** «Comprar» abre Stripe Checkout (`src/app/(frontend)/cuenta/acciones.ts`). La matrícula no se crea al volver de pagar, sino cuando Stripe avisa a `/pagos/webhook` con un aviso firmado. Una devolución completa en Stripe retira el acceso.
+- **Matrículas a mano.** En «Matrículas y ventas» se puede invitar a alguien (crear una matrícula) o retirar un acceso (estado «Retirada»).
+- **Vídeo.** Se sube en el panel de Bunny Stream y en la lección se pega su «Video ID». La web firma cada reproducción con un enlace que caduca en una hora (`src/lib/bunny.ts`).
+- **PDFs.** Se suben en la lección. No tienen dirección pública: cada descarga comprueba la matrícula.
+- **Correos.** Confirmación de cuenta, recuperación de contraseña y confirmación de compra (`src/lib/correos.ts`). Sin `RESEND_API_KEY` se escriben en la consola del servidor.
+
+Configuración en los servicios externos:
+
+| Servicio | Qué hay que hacer                                                                                                                                                                                                                                     |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Stripe   | Crear un webhook a `https://<dominio>/pagos/webhook` con los eventos `checkout.session.completed`, `checkout.session.async_payment_succeeded` y `charge.refunded`. Su secreto va en `STRIPE_WEBHOOK_SECRET` y la clave secreta en `STRIPE_SECRET_KEY` |
+| Bunny    | En la biblioteca de Stream, activar «Embed view token authentication». El identificador de la biblioteca va en `BUNNY_STREAM_LIBRARY_ID` y la clave en `BUNNY_STREAM_TOKEN_KEY`                                                                       |
+| Resend   | Verificar el dominio del remitente. La clave va en `RESEND_API_KEY` y el remitente en `EMAIL_FROM`                                                                                                                                                    |
 
 ### Lo que sigue en archivos
 
@@ -85,11 +109,16 @@ Las direcciones de la web anterior se redirigen a las nuevas en `next.config.ts`
 
 ## Estado
 
-Fase 3 de 5: web pública y panel para Agenda y Libros. Quedan pendientes los cursos (fase 4) y el lanzamiento (fase 5).
+Fase 4 de 5: web pública, panel para Agenda y Libros, y cursos con cuentas, compra y acceso. Queda pendiente el lanzamiento (fase 5).
+
+Lo que falta por probar con cuentas reales: el pago en Stripe (en local se ha probado con un Stripe simulado y avisos firmados) y la reproducción en Bunny (se ha comprobado la firma, no el reproductor).
 
 Pendiente para el despliegue:
 
 - **Migraciones.** En desarrollo Payload ajusta las tablas solo. En producción hay que generar y aplicar migraciones (`pnpm payload migrate:create` y `pnpm payload migrate`).
-- **Imágenes.** Se guardan en la carpeta `media/` del servidor. En producción necesitan un volumen persistente o un almacenamiento externo.
+- **Archivos.** Las imágenes se guardan en la carpeta `media/` del servidor y los PDFs de los cursos en `documentos/`. En producción necesitan un volumen persistente o un almacenamiento externo.
+- **Freno de intentos.** `src/lib/limite.ts` cuenta en la memoria de una sola instancia y lee la dirección de quien visita de `x-real-ip`. Hay que confirmar que el alojamiento envía esa cabecera.
+- **Panel.** Verificación en dos pasos para las cuentas del panel.
+- **Textos legales.** Condiciones de compra, privacidad y aviso legal, enlazados desde el registro y la compra.
 
 Los nueve relatos y columnas que la web anterior alojaba completos se leen en `/textos/<slug>`. Cada uno es un archivo en `src/content/textos`, con un párrafo por bloque y las cursivas entre asteriscos.

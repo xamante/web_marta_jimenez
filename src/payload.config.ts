@@ -1,4 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { resendAdapter } from '@payloadcms/email-resend'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { es } from '@payloadcms/translations/languages/es'
 import path from 'path'
@@ -6,9 +7,13 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { Alumnos } from './collections/Alumnos'
 import { Colaboraciones } from './collections/Colaboraciones'
+import { Cursos } from './collections/Cursos'
+import { Documentos } from './collections/Documentos'
 import { Eventos } from './collections/Eventos'
 import { Libros } from './collections/Libros'
+import { Matriculas } from './collections/Matriculas'
 import { Media } from './collections/Media'
 import { Mensajes } from './collections/Mensajes'
 import { Traducciones } from './collections/Traducciones'
@@ -38,7 +43,27 @@ export default buildConfig({
     fallbackLanguage: 'es',
     supportedLanguages: { es },
   },
-  collections: [Eventos, Libros, Traducciones, Colaboraciones, Media, Mensajes, Users],
+  collections: [
+    Eventos,
+    Libros,
+    Traducciones,
+    Colaboraciones,
+    Media,
+    Cursos,
+    Matriculas,
+    Alumnos,
+    Documentos,
+    Mensajes,
+    Users,
+  ],
+  // Con clave de Resend los correos se envían; sin ella, se escriben en la consola del servidor.
+  email: process.env.RESEND_API_KEY
+    ? resendAdapter({
+        apiKey: process.env.RESEND_API_KEY,
+        defaultFromAddress: process.env.EMAIL_FROM || 'cursos@martajimenezserrano.com',
+        defaultFromName: 'Marta Jiménez Serrano',
+      })
+    : undefined,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

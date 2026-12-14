@@ -45,7 +45,12 @@ export default async function FichaLibro({ params }: Props) {
 
   return (
     <>
-      {vistaPrevia ? <AvisoVistaPrevia publicado={Boolean(publicado)} slug={libro.slug} /> : null}
+      {vistaPrevia ? (
+        <AvisoVistaPrevia
+          publicado={Boolean(publicado)}
+          salida={`/vista-previa/salir?libro=${libro.slug}`}
+        />
+      ) : null}
       <article className="mx-auto grid max-w-pagina gap-12 px-6 pt-12 md:grid-cols-[2fr_3fr] md:gap-20 md:pt-20">
         <div className="mx-auto w-full max-w-[19rem] md:max-w-none">
           {libro.portada ? (

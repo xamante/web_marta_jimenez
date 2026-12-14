@@ -8,7 +8,7 @@ import {
 } from '@payloadcms/richtext-lexical'
 import type { CollectionConfig } from 'payload'
 
-import { conSesion, publicadoOConSesion } from '@/access'
+import { personal, publicadoOPersonal } from '@/access'
 import { revalidar } from '@/hooks/revalidar'
 import { aSlug } from '@/lib/slug'
 import { validarEnlace } from '@/lib/validar'
@@ -37,10 +37,12 @@ export const Libros: CollectionConfig = {
     maxPerDoc: 20,
   },
   access: {
-    read: publicadoOConSesion,
-    create: conSesion,
-    update: conSesion,
-    delete: conSesion,
+    read: publicadoOPersonal,
+    // Sin esta línea, cualquier sesión (también la del alumnado) podría leer los borradores.
+    readVersions: personal,
+    create: personal,
+    update: personal,
+    delete: personal,
   },
   // Las traducciones muestran el título de su libro original.
   hooks: revalidar('libros', 'traducciones'),

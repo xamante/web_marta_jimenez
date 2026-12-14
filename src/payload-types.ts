@@ -63,6 +63,7 @@ export type SupportedTimezones =
 
 export interface Config {
   auth: {
+    alumnos: AlumnoAuthOperations
     users: UserAuthOperations
   }
   blocks: {}
@@ -72,6 +73,10 @@ export interface Config {
     traducciones: Traduccion
     colaboraciones: Colaboracion
     media: Media
+    cursos: Curso
+    matriculas: Matricula
+    alumnos: Alumno
+    documentos: Documento
     mensajes: Mensaje
     users: User
     'payload-kv': PayloadKv
@@ -86,6 +91,10 @@ export interface Config {
     traducciones: TraduccionesSelect<false> | TraduccionesSelect<true>
     colaboraciones: ColaboracionesSelect<false> | ColaboracionesSelect<true>
     media: MediaSelect<false> | MediaSelect<true>
+    cursos: CursosSelect<false> | CursosSelect<true>
+    matriculas: MatriculasSelect<false> | MatriculasSelect<true>
+    alumnos: AlumnosSelect<false> | AlumnosSelect<true>
+    documentos: DocumentosSelect<false> | DocumentosSelect<true>
     mensajes: MensajesSelect<false> | MensajesSelect<true>
     users: UsersSelect<false> | UsersSelect<true>
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>
@@ -104,10 +113,28 @@ export interface Config {
   widgets: {
     collections: CollectionsWidget
   }
-  user: User
+  user: Alumno | User
   jobs: {
     tasks: unknown
     workflows: unknown
+  }
+}
+export interface AlumnoAuthOperations {
+  forgotPassword: {
+    email: string
+    password: string
+  }
+  login: {
+    email: string
+    password: string
+  }
+  registerFirstUser: {
+    email: string
+    password: string
+  }
+  unlock: {
+    email: string
+    password: string
   }
 }
 export interface UserAuthOperations {
@@ -301,6 +328,178 @@ export interface Colaboracion {
   createdAt: string
 }
 /**
+ * Cursos grabados de compra única. Arrastra las filas para cambiar el orden en la web.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cursos".
+ */
+export interface Curso {
+  id: number
+  _order?: string | null
+  titulo: string
+  /**
+   * Final de la dirección del curso: /cursos/… Si se deja vacío se crea a partir del título. Cambiarlo rompe los enlaces que ya existan.
+   */
+  slug?: string | null
+  /**
+   * Precio final en euros, con IVA incluido.
+   */
+  precio: number
+  /**
+   * El curso sigue visible y quien lo compró mantiene su acceso, pero ya no se puede comprar.
+   */
+  cerrado?: boolean | null
+  /**
+   * Opcional. Se muestra en el catálogo y en la página del curso.
+   */
+  portada?: (number | null) | Media
+  /**
+   * Una o dos frases para el catálogo y para compartir la página.
+   */
+  resumen: string
+  /**
+   * Qué se aprende, a quién va dirigido, cómo funciona. Es público.
+   */
+  descripcion?: {
+    root: {
+      type: string
+      children: {
+        type: any
+        version: number
+        [k: string]: unknown
+      }[]
+      direction: ('ltr' | 'rtl') | null
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
+      indent: number
+      version: number
+    }
+    [k: string]: unknown
+  } | null
+  /**
+   * El programa es público: se ven los títulos de módulos y lecciones. El contenido de cada lección solo lo ve quien ha comprado el curso.
+   */
+  modulos?:
+    | {
+        titulo: string
+        lecciones?:
+          | {
+              titulo: string
+              /**
+               * Opcional. Por ejemplo: 12 min.
+               */
+              duracion?: string | null
+              /**
+               * Abierta para cualquiera, sin comprar el curso.
+               */
+              muestra?: boolean | null
+              /**
+               * Identificador del vídeo en Bunny Stream (el «Video ID» que aparece en su panel).
+               */
+              video?: string | null
+              texto?: {
+                root: {
+                  type: string
+                  children: {
+                    type: any
+                    version: number
+                    [k: string]: unknown
+                  }[]
+                  direction: ('ltr' | 'rtl') | null
+                  format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
+                  indent: number
+                  version: number
+                }
+                [k: string]: unknown
+              } | null
+              pdf?: (number | null) | Documento
+              id?: string | null
+            }[]
+          | null
+        id?: string | null
+      }[]
+    | null
+  updatedAt: string
+  createdAt: string
+  _status?: ('draft' | 'published') | null
+}
+/**
+ * PDFs de las lecciones. No tienen dirección pública: solo los descarga quien tiene acceso al curso.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documentos".
+ */
+export interface Documento {
+  id: number
+  updatedAt: string
+  createdAt: string
+  url?: string | null
+  thumbnailURL?: string | null
+  filename?: string | null
+  mimeType?: string | null
+  filesize?: number | null
+  width?: number | null
+  height?: number | null
+  focalX?: number | null
+  focalY?: number | null
+}
+/**
+ * Quién tiene acceso a qué curso. Las compras llegan solas desde Stripe. Para invitar a alguien, crea una matrícula; para quitar un acceso, cambia su estado a «Retirada».
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "matriculas".
+ */
+export interface Matricula {
+  id: number
+  alumno: number | Alumno
+  curso: number | Curso
+  /**
+   * Una devolución en Stripe la retira automáticamente.
+   */
+  estado: 'activa' | 'retirada'
+  origen: 'compra' | 'manual'
+  importe?: number | null
+  pagadoEl?: string | null
+  /**
+   * Al comprar aceptó empezar el curso de inmediato y renunciar al derecho de desistimiento.
+   */
+  renunciaDesistimiento?: boolean | null
+  stripeSesion?: string | null
+  stripePago?: string | null
+  updatedAt: string
+  createdAt: string
+}
+/**
+ * Personas con cuenta en la web. Se registran ellas mismas; para dar o retirar el acceso a un curso, usa «Matrículas y ventas».
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "alumnos".
+ */
+export interface Alumno {
+  id: number
+  nombre: string
+  updatedAt: string
+  createdAt: string
+  email: string
+  resetPasswordToken?: string | null
+  resetPasswordExpiration?: string | null
+  salt?: string | null
+  hash?: string | null
+  resetPasswordRequestedAt?: string | null
+  _verified?: boolean | null
+  _verificationToken?: string | null
+  loginAttempts?: number | null
+  lockUntil?: string | null
+  sessions?:
+    | {
+        id: string
+        createdAt?: string | null
+        expiresAt: string
+      }[]
+    | null
+  password?: string | null
+  collection: 'alumnos'
+}
+/**
  * Mensajes recibidos desde el formulario de contacto de la web.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -390,6 +589,22 @@ export interface PayloadLockedDocument {
         value: number | Media
       } | null)
     | ({
+        relationTo: 'cursos'
+        value: number | Curso
+      } | null)
+    | ({
+        relationTo: 'matriculas'
+        value: number | Matricula
+      } | null)
+    | ({
+        relationTo: 'alumnos'
+        value: number | Alumno
+      } | null)
+    | ({
+        relationTo: 'documentos'
+        value: number | Documento
+      } | null)
+    | ({
         relationTo: 'mensajes'
         value: number | Mensaje
       } | null)
@@ -398,10 +613,15 @@ export interface PayloadLockedDocument {
         value: number | User
       } | null)
   globalSlug?: string | null
-  user: {
-    relationTo: 'users'
-    value: number | User
-  }
+  user:
+    | {
+        relationTo: 'alumnos'
+        value: number | Alumno
+      }
+    | {
+        relationTo: 'users'
+        value: number | User
+      }
   updatedAt: string
   createdAt: string
 }
@@ -411,10 +631,15 @@ export interface PayloadLockedDocument {
  */
 export interface PayloadPreference {
   id: number
-  user: {
-    relationTo: 'users'
-    value: number | User
-  }
+  user:
+    | {
+        relationTo: 'alumnos'
+        value: number | Alumno
+      }
+    | {
+        relationTo: 'users'
+        value: number | User
+      }
   key?: string | null
   value?:
     | {
@@ -530,6 +755,100 @@ export interface ColaboracionesSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T
+  updatedAt?: T
+  createdAt?: T
+  url?: T
+  thumbnailURL?: T
+  filename?: T
+  mimeType?: T
+  filesize?: T
+  width?: T
+  height?: T
+  focalX?: T
+  focalY?: T
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cursos_select".
+ */
+export interface CursosSelect<T extends boolean = true> {
+  _order?: T
+  titulo?: T
+  slug?: T
+  precio?: T
+  cerrado?: T
+  portada?: T
+  resumen?: T
+  descripcion?: T
+  modulos?:
+    | T
+    | {
+        titulo?: T
+        lecciones?:
+          | T
+          | {
+              titulo?: T
+              duracion?: T
+              muestra?: T
+              video?: T
+              texto?: T
+              pdf?: T
+              id?: T
+            }
+        id?: T
+      }
+  updatedAt?: T
+  createdAt?: T
+  _status?: T
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "matriculas_select".
+ */
+export interface MatriculasSelect<T extends boolean = true> {
+  alumno?: T
+  curso?: T
+  estado?: T
+  origen?: T
+  importe?: T
+  pagadoEl?: T
+  renunciaDesistimiento?: T
+  stripeSesion?: T
+  stripePago?: T
+  updatedAt?: T
+  createdAt?: T
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "alumnos_select".
+ */
+export interface AlumnosSelect<T extends boolean = true> {
+  nombre?: T
+  updatedAt?: T
+  createdAt?: T
+  email?: T
+  resetPasswordToken?: T
+  resetPasswordExpiration?: T
+  salt?: T
+  hash?: T
+  resetPasswordRequestedAt?: T
+  _verified?: T
+  _verificationToken?: T
+  loginAttempts?: T
+  lockUntil?: T
+  sessions?:
+    | T
+    | {
+        id?: T
+        createdAt?: T
+        expiresAt?: T
+      }
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documentos_select".
+ */
+export interface DocumentosSelect<T extends boolean = true> {
   updatedAt?: T
   createdAt?: T
   url?: T

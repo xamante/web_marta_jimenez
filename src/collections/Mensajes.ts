@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { nadie, personal } from '@/access'
+
 /**
  * Mensajes del formulario de contacto.
  * Se crean solo desde el servidor (acción del formulario); la API pública no puede
@@ -19,10 +21,10 @@ export const Mensajes: CollectionConfig = {
     description: 'Mensajes recibidos desde el formulario de contacto de la web.',
   },
   access: {
-    create: () => false,
-    read: ({ req }) => Boolean(req.user),
-    update: () => false,
-    delete: ({ req }) => Boolean(req.user),
+    create: nadie,
+    read: personal,
+    update: nadie,
+    delete: personal,
   },
   fields: [
     {
