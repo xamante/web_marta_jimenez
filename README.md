@@ -49,6 +49,23 @@ La web queda en `http://localhost:3000` y el panel en `http://localhost:3000/adm
 | `pnpm typecheck`      | Comprobación de tipos              |
 | `pnpm generate:types` | Regenera los tipos de Payload      |
 
+## Contenido
+
+Mientras no exista el panel para cada sección, el contenido vive en `src/content`:
+
+| Archivo      | Qué contiene                                         |
+| ------------ | ---------------------------------------------------- |
+| `libros.ts`  | Libros, traducciones, antologías y libros colectivos |
+| `agenda.ts`  | Eventos. Los pasados se mueven solos al archivo      |
+| `textos.ts`  | Columnas y relatos publicados en prensa              |
+| `charlas.ts` | Charlas, presentaciones y televisión                 |
+
+El formulario de contacto de `/sobre-mi` guarda los mensajes en la colección «Mensajes» del panel. Todavía no envía avisos por correo.
+
+Las direcciones de la web anterior se redirigen a las nuevas en `next.config.ts`.
+
 ## Estado
 
-Fase 1 de 5: proyecto base, sistema de diseño y página de muestra. Los libros se leen de `src/content/libros.ts` y la agenda de la portada usa fechas de ejemplo; ambos pasarán al panel en las fases siguientes.
+Fase 2 de 5: web pública con el contenido de la web anterior. Quedan pendientes el panel para Agenda y Libros (fase 3), los cursos (fase 4) y el lanzamiento (fase 5).
+
+Los relatos y columnas que la web anterior alojaba completos siguen enlazando a su dirección antigua hasta que se migren.

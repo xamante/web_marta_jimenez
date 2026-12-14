@@ -5,11 +5,15 @@ import { ListaAgenda } from '@/components/ListaAgenda'
 import { MarcoBlanche } from '@/components/MarcoBlanche'
 import { TarjetaLibro } from '@/components/TarjetaLibro'
 import { TituloSeccion } from '@/components/TituloSeccion'
+import { proximosEventos } from '@/content/agenda'
 import { libros } from '@/content/libros'
-import { eventosDeMuestra } from '@/content/muestra'
+
+// La portada se regenera cada hora para que la agenda esté al día.
+export const revalidate = 3600
 
 export default function Inicio() {
   const ultimo = libros[0]
+  const proximos = proximosEventos().slice(0, 3)
 
   return (
     <>
@@ -78,14 +82,25 @@ export default function Inicio() {
             </li>
           ))}
         </ul>
+        <p className="mt-12 text-center">
+          <Link className="versalitas" href="/libros">
+            Todos los libros y traducciones
+          </Link>
+        </p>
       </section>
 
       {/* Agenda */}
       <section aria-labelledby="agenda" className="mx-auto mt-24 max-w-[46rem] px-6 md:mt-32">
         <TituloSeccion id="agenda">Agenda</TituloSeccion>
-        <ListaAgenda eventos={eventosDeMuestra} />
-        <p className="mt-6 text-center text-[0.9rem] italic">
-          Fechas de ejemplo, a la espera de la agenda real.
+        {proximos.length ? (
+          <ListaAgenda eventos={proximos} />
+        ) : (
+          <p className="text-center italic">No hay citas anunciadas por ahora.</p>
+        )}
+        <p className="mt-10 text-center">
+          <Link className="versalitas" href="/agenda">
+            Ver la agenda
+          </Link>
         </p>
       </section>
 

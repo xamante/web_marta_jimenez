@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 
-import { buscarLibro, libros } from '@/content/libros'
+import { buscarLibro, libros, traducciones } from '@/content/libros'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -29,6 +29,10 @@ export default async function FichaLibro({ params }: Props) {
   const libro = buscarLibro(slug)
 
   if (!libro) notFound()
+
+  const traduccionesDelLibro = traducciones.filter(
+    (traduccion) => traduccion.original === libro.titulo,
+  )
 
   return (
     <article className="mx-auto grid max-w-pagina gap-12 px-6 pt-12 md:grid-cols-[2fr_3fr] md:gap-20 md:pt-20">
@@ -100,6 +104,46 @@ export default async function FichaLibro({ params }: Props) {
               </li>
             ))}
           </ul>
+        ) : null}
+
+        {libro.presentacion ? (
+          <section className="mt-14 border-t border-papel/70 pt-8">
+            <h2 className="versalitas">La presentación del libro</h2>
+            <p className="mt-3">{libro.presentacion.texto}</p>
+            <p className="mt-4">
+              <a
+                className="versalitas"
+                href={libro.presentacion.url}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Ver vídeo
+              </a>
+            </p>
+          </section>
+        ) : null}
+
+        {traduccionesDelLibro.length ? (
+          <section className="mt-10 border-t border-papel/70 pt-8">
+            <h2 className="versalitas">Traducciones</h2>
+            <ul className="mt-3">
+              {traduccionesDelLibro.map((traduccion) => (
+                <li key={traduccion.titulo}>
+                  <em>{traduccion.titulo}</em>
+                  {traduccion.editorial ? `, ${traduccion.editorial}` : ''} (
+                  {traduccion.idioma.toLowerCase()}).
+                  {traduccion.url ? (
+                    <>
+                      {' '}
+                      <a href={traduccion.url} rel="noopener noreferrer" target="_blank">
+                        Web de la editorial
+                      </a>
+                    </>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
         ) : null}
       </div>
     </article>

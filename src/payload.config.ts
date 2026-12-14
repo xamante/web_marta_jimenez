@@ -7,6 +7,7 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { Media } from './collections/Media'
+import { Mensajes } from './collections/Mensajes'
 import { Users } from './collections/Users'
 
 const filename = fileURLToPath(import.meta.url)
@@ -27,7 +28,7 @@ export default buildConfig({
     fallbackLanguage: 'es',
     supportedLanguages: { es },
   },
-  collections: [Users, Media],
+  collections: [Users, Media, Mensajes],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
