@@ -196,6 +196,33 @@
       0 8px 24px -12px rgb(38 33 31 / 0.35);
   }
 
+  /* Textos largos, compuestos como en un libro: párrafos seguidos con sangría. */
+  .texto-largo {
+    hyphens: auto;
+  }
+
+  /* Justificado solo donde la columna es lo bastante ancha para no abrir ríos. */
+  @media (min-width: 48rem) {
+    .texto-largo p {
+      text-align: justify;
+    }
+  }
+
+  .texto-largo p + p {
+    text-indent: 1.5em;
+  }
+
+  .texto-largo-seccion {
+    margin: 2.75rem 0 1.25rem;
+    font-size: 1.5rem;
+    text-align: center;
+    color: var(--color-carmin);
+  }
+
+  .texto-largo-seccion:first-child {
+    margin-top: 0;
+  }
+
   .aparecer {
     animation: aparecer 600ms ease both;
   }

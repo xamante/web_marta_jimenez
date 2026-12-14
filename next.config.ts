@@ -30,6 +30,23 @@ const nextConfig: NextConfig = {
       '/biografia': '/sobre-mi',
     }
 
+    // Textos que la web anterior publicaba en la raíz y ahora viven en /textos.
+    const textos = [
+      'morir-de-literalidad',
+      'el-escritor-soy-yo',
+      'erase-una-vez-en-el-mundo',
+      'la-agenda-de-papel',
+      'segunda-mama',
+      'usos-amorosos-del-siglo-xxi',
+      'dicen-que-son-novios',
+      'maria',
+      'la-vida-deseada',
+    ]
+
+    for (const slug of textos) {
+      antiguas[`/${slug}`] = `/textos/${slug}`
+    }
+
     return Object.entries(antiguas).map(([source, destination]) => ({
       source,
       destination,
