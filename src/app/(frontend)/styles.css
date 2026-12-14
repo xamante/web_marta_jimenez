@@ -1,0 +1,211 @@
+@import 'tailwindcss';
+
+/*
+ * Sistema de diseño: una cubierta de la Collection Blanche.
+ * Papel marfil, texto en negro tinta, títulos en rojo carmín y filetes finos.
+ * El beige papel no alcanza contraste de lectura y nunca lleva texto.
+ */
+@theme {
+  --color-marfil: #f9efdd;
+  --color-tinta: #26211f;
+  --color-carmin: #a52b31;
+  --color-papel: #b3a28a;
+
+  --font-titulo: 'Bodoni Moda Variable', 'Bodoni 72', Didot, 'Times New Roman', serif;
+  --font-texto: 'EB Garamond Variable', Garamond, 'Adobe Garamond Pro', Georgia, serif;
+
+  --container-lectura: 34rem;
+  --container-pagina: 68rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-marfil);
+    color: var(--color-tinta);
+    font-family: var(--font-texto);
+    font-size: 118.75%; /* 19 px */
+    line-height: 1.55;
+    font-optical-sizing: auto;
+    font-kerning: normal;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  @media (min-width: 48rem) {
+    html {
+      font-size: 125%; /* 20 px */
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    font-weight: 400;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--color-carmin);
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.04em;
+    text-underline-offset: 0.18em;
+    transition: color 150ms ease;
+  }
+
+  a:hover {
+    color: var(--color-tinta);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-carmin);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-carmin);
+    color: var(--color-marfil);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Mayúsculas espaciadas para menú, fechas, etiquetas y botones. */
+  .versalitas {
+    font-family: var(--font-texto);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-variant-numeric: lining-nums;
+  }
+
+  /* Marco Blanche: filete negro exterior y doble filete carmín interior. */
+  .marco-blanche {
+    position: relative;
+    border: 1px solid var(--color-tinta);
+  }
+
+  .marco-blanche::before,
+  .marco-blanche::after {
+    content: '';
+    position: absolute;
+    border: 1px solid var(--color-carmin);
+    pointer-events: none;
+  }
+
+  .marco-blanche::before {
+    inset: 6px;
+  }
+
+  .marco-blanche::after {
+    inset: 10px;
+  }
+
+  /* Filete doble corto, como separador de sección. */
+  .filete {
+    display: block;
+    width: 3rem;
+    height: 4px;
+    border: 0;
+    border-top: 1px solid var(--color-carmin);
+    border-bottom: 1px solid var(--color-carmin);
+  }
+
+  .boton {
+    display: inline-block;
+    padding: 0.8rem 1.5rem 0.72rem;
+    border: 1px solid var(--color-carmin);
+    color: var(--color-carmin);
+    font-family: var(--font-texto);
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-variant-numeric: lining-nums;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .boton:hover {
+    background-color: var(--color-carmin);
+    color: var(--color-marfil);
+  }
+
+  .boton-lleno {
+    background-color: var(--color-carmin);
+    color: var(--color-marfil);
+  }
+
+  .boton-lleno:hover {
+    background-color: var(--color-tinta);
+    border-color: var(--color-tinta);
+    color: var(--color-marfil);
+  }
+
+  /* Enlace de menú o de pie: sin subrayado hasta pasar el cursor. */
+  .enlace-discreto {
+    color: var(--color-tinta);
+    text-decoration-line: none;
+  }
+
+  .enlace-discreto:hover,
+  .enlace-discreto[aria-current='page'] {
+    color: var(--color-carmin);
+  }
+
+  /* La fotografía se muestra siempre en blanco y negro. */
+  .foto-bn {
+    filter: grayscale(1);
+  }
+
+  .portada {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow:
+      0 1px 2px rgb(38 33 31 / 0.18),
+      0 8px 24px -12px rgb(38 33 31 / 0.35);
+  }
+
+  .aparecer {
+    animation: aparecer 600ms ease both;
+  }
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
