@@ -1,10 +1,15 @@
 import type { MetadataRoute } from 'next'
 
-import { libros } from '@/content/libros'
 import { textosAlojados } from '@/content/textos'
+import { obtenerLibros } from '@/lib/datos'
 import { urlSitio } from '@/lib/sitio'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Los libros salen del panel, así que el mapa se genera en cada visita (con caché).
+export const dynamic = 'force-dynamic'
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const libros = await obtenerLibros()
+
   const secciones = ['', '/libros', '/agenda', '/cursos', '/textos', '/charlas', '/sobre-mi']
 
   return [

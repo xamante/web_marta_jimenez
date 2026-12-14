@@ -3,19 +3,18 @@ import type { Metadata } from 'next'
 import { CabeceraPagina } from '@/components/CabeceraPagina'
 import { ListaAgenda } from '@/components/ListaAgenda'
 import { TituloSeccion } from '@/components/TituloSeccion'
-import { eventosPasados, proximosEventos } from '@/content/agenda'
+import { obtenerAgenda } from '@/lib/datos'
 
 export const metadata: Metadata = {
   title: 'Agenda',
   description: 'Próximos encuentros, presentaciones y charlas de Marta Jiménez Serrano.',
 }
 
-// La página se regenera cada hora para que los eventos pasen solos al archivo.
-export const revalidate = 3600
+// Lee del panel en cada visita (con caché) para que los eventos pasen solos al archivo.
+export const dynamic = 'force-dynamic'
 
-export default function Agenda() {
-  const proximos = proximosEventos()
-  const pasados = eventosPasados()
+export default async function Agenda() {
+  const { proximos, pasados } = await obtenerAgenda()
 
   return (
     <>

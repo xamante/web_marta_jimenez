@@ -67,9 +67,13 @@ export interface Config {
   }
   blocks: {}
   collections: {
-    users: User
+    eventos: Evento
+    libros: Libro
+    traducciones: Traduccion
+    colaboraciones: Colaboracion
     media: Media
     mensajes: Mensaje
+    users: User
     'payload-kv': PayloadKv
     'payload-locked-documents': PayloadLockedDocument
     'payload-preferences': PayloadPreference
@@ -77,9 +81,13 @@ export interface Config {
   }
   collectionsJoins: {}
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>
+    eventos: EventosSelect<false> | EventosSelect<true>
+    libros: LibrosSelect<false> | LibrosSelect<true>
+    traducciones: TraduccionesSelect<false> | TraduccionesSelect<true>
+    colaboraciones: ColaboracionesSelect<false> | ColaboracionesSelect<true>
     media: MediaSelect<false> | MediaSelect<true>
     mensajes: MensajesSelect<false> | MensajesSelect<true>
+    users: UsersSelect<false> | UsersSelect<true>
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>
     'payload-locked-documents':
       PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>
@@ -121,11 +129,202 @@ export interface UserAuthOperations {
   }
 }
 /**
+ * Presentaciones, charlas y encuentros. Los eventos pasan solos al archivo de la web cuando llega su fecha.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "eventos".
+ */
+export interface Evento {
+  id: number
+  titulo: string
+  /**
+   * Hora local del lugar donde se celebra.
+   */
+  fecha: string
+  fecha_tz:
+    | 'Europe/Madrid'
+    | 'Atlantic/Canary'
+    | 'Europe/London'
+    | 'America/Mexico_City'
+    | 'America/Bogota'
+    | 'America/Santiago'
+    | 'America/Argentina/Buenos_Aires'
+    | 'America/New_York'
+  ciudad: string
+  /**
+   * Librería, biblioteca, festival…
+   */
+  lugar: string
+  /**
+   * Opcional. Página con más información o con las entradas.
+   */
+  enlace?: string | null
+  updatedAt: string
+  createdAt: string
+}
+/**
+ * Arrastra las filas para cambiar el orden en la web. El primer libro de la lista es el que se destaca en la portada.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "libros".
+ */
+export interface Libro {
+  id: number
+  _order?: string | null
+  titulo: string
+  /**
+   * Final de la dirección de la ficha: /libros/… Si se deja vacío se crea a partir del título. Cambiarlo rompe los enlaces que ya existan.
+   */
+  slug?: string | null
+  portada: number | Media
+  /**
+   * Novela, relatos, poesía…
+   */
+  genero?: string | null
+  editorial: string
+  anio: number
+  /**
+   * Una o dos frases que presentan el libro. También se usan al compartir la ficha.
+   */
+  entradilla?: string | null
+  sinopsis?: {
+    root: {
+      type: string
+      children: {
+        type: any
+        version: number
+        [k: string]: unknown
+      }[]
+      direction: ('ltr' | 'rtl') | null
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
+      indent: number
+      version: number
+    }
+    [k: string]: unknown
+  } | null
+  cita?: {
+    /**
+     * Sin comillas: la web las añade.
+     */
+    texto?: string | null
+    autor?: string | null
+  }
+  premios?:
+    | {
+        premio: string
+        id?: string | null
+      }[]
+    | null
+  /**
+   * Botones de la ficha: librerías, editorial, primeras páginas… El primero aparece destacado.
+   */
+  enlaces?:
+    | {
+        etiqueta: string
+        url: string
+        id?: string | null
+      }[]
+    | null
+  presentacion?: {
+    texto?: string | null
+    url?: string | null
+  }
+  updatedAt: string
+  createdAt: string
+  _status?: ('draft' | 'published') | null
+}
+/**
+ * Cubiertas y fotografías que usa la web.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number
+  /**
+   * Opcional. La leen los lectores de pantalla. En las cubiertas no hace falta: la web usa el título del libro.
+   */
+  alt?: string | null
+  updatedAt: string
+  createdAt: string
+  url?: string | null
+  thumbnailURL?: string | null
+  filename?: string | null
+  mimeType?: string | null
+  filesize?: number | null
+  width?: number | null
+  height?: number | null
+  focalX?: number | null
+  focalY?: number | null
+}
+/**
+ * Ediciones en otros idiomas. Arrastra las filas para cambiar el orden en la web.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "traducciones".
+ */
+export interface Traduccion {
+  id: number
+  _order?: string | null
+  titulo: string
+  idioma: string
+  editorial?: string | null
+  /**
+   * Si se indica, la traducción aparece también en la ficha de ese libro.
+   */
+  libro?: (number | null) | Libro
+  portada: number | Media
+  /**
+   * Opcional. Página del libro en la web de la editorial.
+   */
+  url?: string | null
+  updatedAt: string
+  createdAt: string
+}
+/**
+ * Libros de varios autores en los que participa. Se ordenan solos por año.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "colaboraciones".
+ */
+export interface Colaboracion {
+  id: number
+  titulo: string
+  editorial?: string | null
+  anio: number
+  descripcion?: string | null
+  /**
+   * Opcional. Página del libro en la web de la editorial.
+   */
+  url?: string | null
+  updatedAt: string
+  createdAt: string
+}
+/**
+ * Mensajes recibidos desde el formulario de contacto de la web.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "mensajes".
+ */
+export interface Mensaje {
+  id: number
+  nombre: string
+  email: string
+  mensaje: string
+  updatedAt: string
+  createdAt: string
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: number
+  nombre?: string | null
+  /**
+   * La autora gestiona el contenido. El técnico, además, administra los usuarios.
+   */
+  rol: 'autora' | 'tecnico'
   updatedAt: string
   createdAt: string
   email: string
@@ -145,39 +344,6 @@ export interface User {
     | null
   password?: string | null
   collection: 'users'
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number
-  alt: string
-  updatedAt: string
-  createdAt: string
-  url?: string | null
-  thumbnailURL?: string | null
-  filename?: string | null
-  mimeType?: string | null
-  filesize?: number | null
-  width?: number | null
-  height?: number | null
-  focalX?: number | null
-  focalY?: number | null
-}
-/**
- * Mensajes recibidos desde el formulario de contacto de la web.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "mensajes".
- */
-export interface Mensaje {
-  id: number
-  nombre: string
-  email: string
-  mensaje: string
-  updatedAt: string
-  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -204,8 +370,20 @@ export interface PayloadLockedDocument {
   id: number
   document?:
     | ({
-        relationTo: 'users'
-        value: number | User
+        relationTo: 'eventos'
+        value: number | Evento
+      } | null)
+    | ({
+        relationTo: 'libros'
+        value: number | Libro
+      } | null)
+    | ({
+        relationTo: 'traducciones'
+        value: number | Traduccion
+      } | null)
+    | ({
+        relationTo: 'colaboraciones'
+        value: number | Colaboracion
       } | null)
     | ({
         relationTo: 'media'
@@ -214,6 +392,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'mensajes'
         value: number | Mensaje
+      } | null)
+    | ({
+        relationTo: 'users'
+        value: number | User
       } | null)
   globalSlug?: string | null
   user: {
@@ -259,26 +441,88 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "eventos_select".
  */
-export interface UsersSelect<T extends boolean = true> {
+export interface EventosSelect<T extends boolean = true> {
+  titulo?: T
+  fecha?: T
+  fecha_tz?: T
+  ciudad?: T
+  lugar?: T
+  enlace?: T
   updatedAt?: T
   createdAt?: T
-  email?: T
-  resetPasswordToken?: T
-  resetPasswordExpiration?: T
-  salt?: T
-  hash?: T
-  resetPasswordRequestedAt?: T
-  loginAttempts?: T
-  lockUntil?: T
-  sessions?:
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "libros_select".
+ */
+export interface LibrosSelect<T extends boolean = true> {
+  _order?: T
+  titulo?: T
+  slug?: T
+  portada?: T
+  genero?: T
+  editorial?: T
+  anio?: T
+  entradilla?: T
+  sinopsis?: T
+  cita?:
     | T
     | {
-        id?: T
-        createdAt?: T
-        expiresAt?: T
+        texto?: T
+        autor?: T
       }
+  premios?:
+    | T
+    | {
+        premio?: T
+        id?: T
+      }
+  enlaces?:
+    | T
+    | {
+        etiqueta?: T
+        url?: T
+        id?: T
+      }
+  presentacion?:
+    | T
+    | {
+        texto?: T
+        url?: T
+      }
+  updatedAt?: T
+  createdAt?: T
+  _status?: T
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "traducciones_select".
+ */
+export interface TraduccionesSelect<T extends boolean = true> {
+  _order?: T
+  titulo?: T
+  idioma?: T
+  editorial?: T
+  libro?: T
+  portada?: T
+  url?: T
+  updatedAt?: T
+  createdAt?: T
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "colaboraciones_select".
+ */
+export interface ColaboracionesSelect<T extends boolean = true> {
+  titulo?: T
+  editorial?: T
+  anio?: T
+  descripcion?: T
+  url?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -308,6 +552,31 @@ export interface MensajesSelect<T extends boolean = true> {
   mensaje?: T
   updatedAt?: T
   createdAt?: T
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  nombre?: T
+  rol?: T
+  updatedAt?: T
+  createdAt?: T
+  email?: T
+  resetPasswordToken?: T
+  resetPasswordExpiration?: T
+  salt?: T
+  hash?: T
+  resetPasswordRequestedAt?: T
+  loginAttempts?: T
+  lockUntil?: T
+  sessions?:
+    | T
+    | {
+        id?: T
+        createdAt?: T
+        expiresAt?: T
+      }
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
