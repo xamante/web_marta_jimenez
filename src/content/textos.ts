@@ -1,18 +1,22 @@
 /**
  * Artículos y relatos, copiados de la web anterior.
  *
- * Los textos marcados con `alojadoEnWebAnterior` se leían completos en la web
- * anterior. Hasta que se migren a esta, el enlace apunta a su dirección antigua.
+ * Los textos con `slug` se leen completos en esta web, en `/textos/<slug>`. Su cuerpo está en
+ * `src/content/textos/<slug>.md`: un párrafo por bloque y cursivas entre asteriscos. El resto
+ * enlaza al medio que los publicó.
  */
 export type Texto = {
   titulo: string
   medio: string
   descripcion?: string
+  /** Dirección de lectura: interna si el texto está alojado aquí, externa si no. */
   url: string
-  alojadoEnWebAnterior?: boolean
+  slug?: string
 }
 
-const webAnterior = 'https://martajimenezserrano.com'
+function alojado(texto: Omit<Texto, 'url'> & { slug: string }): Texto {
+  return { ...texto, url: `/textos/${texto.slug}` }
+}
 
 export const columnasElMundo: Texto[] = [
   'Morir de literalidad|morir-de-literalidad',
@@ -24,42 +28,26 @@ export const columnasElMundo: Texto[] = [
 ].map((linea) => {
   const [titulo, slug] = linea.split('|')
 
-  return {
-    titulo,
-    medio: 'El Mundo',
-    url: `${webAnterior}/${slug}/`,
-    alojadoEnWebAnterior: true,
-  }
+  return alojado({ titulo, medio: 'El Mundo', slug })
 })
 
 export const urlAutoraElMundo = 'https://www.elmundo.es/autor/marta-jimenez-serrano.html'
 
 export const relatos: Texto[] = [
-  {
+  alojado({
     titulo: 'Dicen que son novios',
     medio: 'La Lectura',
     descripcion: 'Un relato de verano para La Lectura.',
-    url: `${webAnterior}/dicen-que-son-novios/`,
-    alojadoEnWebAnterior: true,
-  },
+    slug: 'dicen-que-son-novios',
+  }),
   {
     titulo: 'Cronología',
     medio: 'El Cultural',
     descripcion: 'Un cuento inédito. Una historia de infidelidad en pleno verano.',
     url: 'https://www.elespanol.com/el-cultural/letras/20230806/cronologia-cuento-inedito-marta-jimenez-serrano/783671764_0.html',
   },
-  {
-    titulo: 'María',
-    medio: 'S Moda',
-    url: `${webAnterior}/maria/`,
-    alojadoEnWebAnterior: true,
-  },
-  {
-    titulo: 'La vida deseada',
-    medio: 'Telva',
-    url: `${webAnterior}/la-vida-deseada/`,
-    alojadoEnWebAnterior: true,
-  },
+  alojado({ titulo: 'María', medio: 'S Moda', slug: 'maria' }),
+  alojado({ titulo: 'La vida deseada', medio: 'Telva', slug: 'la-vida-deseada' }),
   {
     titulo: 'Saylormoon12',
     medio: 'Vogue',
@@ -68,3 +56,12 @@ export const relatos: Texto[] = [
     url: 'https://www.vogue.es/articulos/saylormoon12-relato-marta-jimenez-serrano',
   },
 ]
+
+/** Textos que se leen completos en esta web. */
+export const textosAlojados = [...relatos, ...columnasElMundo].filter(
+  (texto): texto is Texto & { slug: string } => Boolean(texto.slug),
+)
+
+export function buscarTexto(slug: string) {
+  return textosAlojados.find((texto) => texto.slug === slug)
+}

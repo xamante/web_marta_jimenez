@@ -58,6 +58,7 @@ Mientras no exista el panel para cada sección, el contenido vive en `src/conten
 | `libros.ts`  | Libros, traducciones, antologías y libros colectivos |
 | `agenda.ts`  | Eventos. Los pasados se mueven solos al archivo      |
 | `textos.ts`  | Columnas y relatos publicados en prensa              |
+| `textos/`    | Cuerpo de los textos que se leen completos en la web |
 | `charlas.ts` | Charlas, presentaciones y televisión                 |
 
 El formulario de contacto de `/sobre-mi` guarda los mensajes en la colección «Mensajes» del panel. Todavía no envía avisos por correo.
@@ -68,4 +69,4 @@ Las direcciones de la web anterior se redirigen a las nuevas en `next.config.ts`
 
 Fase 2 de 5: web pública con el contenido de la web anterior. Quedan pendientes el panel para Agenda y Libros (fase 3), los cursos (fase 4) y el lanzamiento (fase 5).
 
-Los relatos y columnas que la web anterior alojaba completos siguen enlazando a su dirección antigua hasta que se migren.
+Los nueve relatos y columnas que la web anterior alojaba completos se leen en `/textos/<slug>`. Cada uno es un archivo en `src/content/textos`, con un párrafo por bloque y las cursivas entre asteriscos.
