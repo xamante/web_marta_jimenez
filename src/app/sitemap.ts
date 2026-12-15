@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { textosAlojados } from '@/content/textos'
+import { obtenerCursos } from '@/lib/cursos'
 import { obtenerLibros } from '@/lib/datos'
 import { urlSitio } from '@/lib/sitio'
 
@@ -8,7 +9,7 @@ import { urlSitio } from '@/lib/sitio'
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const libros = await obtenerLibros()
+  const [libros, cursos] = await Promise.all([obtenerLibros(), obtenerCursos()])
 
   const secciones = ['', '/libros', '/agenda', '/cursos', '/textos', '/charlas', '/sobre-mi']
 
@@ -16,5 +17,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...secciones.map((ruta) => ({ url: `${urlSitio}${ruta}` })),
     ...libros.map((libro) => ({ url: `${urlSitio}/libros/${libro.slug}` })),
     ...textosAlojados.map((texto) => ({ url: `${urlSitio}${texto.url}` })),
+    ...cursos.map((curso) => ({ url: `${urlSitio}/cursos/${curso.slug}` })),
   ]
 }

@@ -17,6 +17,9 @@ importers:
       '@payloadcms/db-postgres':
         specifier: 3.96.0
         version: 3.96.0(payload@3.96.0(graphql@16.15.0)(typescript@5.7.3))
+      '@payloadcms/email-resend':
+        specifier: 3.96.0
+        version: 3.96.0(payload@3.96.0(graphql@16.15.0)(typescript@5.7.3))
       '@payloadcms/next':
         specifier: 3.96.0
         version: 3.96.0(@types/react@19.2.14)(graphql@16.15.0)(monaco-editor@0.58.0)(next@16.4.6(@babel/core@7.29.19)(@types/node@22.19.9)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)(sass@1.77.4))(payload@3.96.0(graphql@16.15.0)(typescript@5.7.3))(react-dom@19.2.9(react@19.2.9))(react@19.2.9)(typescript@5.7.3)
@@ -53,6 +56,9 @@ importers:
       sharp:
         specifier: 0.35.4
         version: 0.35.4(@types/node@22.19.9)
+      stripe:
+        specifier: 23.3.0
+        version: 23.3.0(@types/node@22.19.9)
     devDependencies:
       '@tailwindcss/postcss':
         specifier: ^4.3.5
@@ -1408,6 +1414,12 @@ packages:
 
   '@payloadcms/drizzle@3.96.0':
     resolution: {integrity: sha512-2ioXumDSF6wgcUB8e6JY4yc2XpNfn+P5cV0slmh9YgH5kL3TGhlY/K0kYhSx/A8fLpjbs1hkImwYAF3NA/D3tw==}
+    peerDependencies:
+      payload: 3.96.0
+
+  '@payloadcms/email-resend@3.96.0':
+    resolution: {integrity: sha512-NCWWaKiAQMBRBVe6G/US/OWie4V1Lfb2hcVD4+ciEfFwWiN6yn1O81xjytt+BRFvR8cAEv+0kgFeQkaDoyXBIw==}
+    engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
     peerDependencies:
       payload: 3.96.0
 
@@ -3685,6 +3697,15 @@ packages:
     resolution: {integrity: sha512-ErcwpJBYr8EfX/Br7JauOIGXoRE92w0hVtuS9j92UFgbATxA+WRSIZksSUDzEeItfWB/0QCEprTZT55RSINUHQ==}
     engines: {node: '>=22'}
 
+  stripe@23.3.0:
+    resolution: {integrity: sha512-bRi5Ow6G0/d+S+lOhlLnpMUqg5j0ZmW/64/GO+Y37VuJghaRctpF0ypnUcC9WKlFczzyFOgZImZsEfR6PPXG6w==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@types/node': '>=20'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+
   strtok3@10.10.0:
     resolution: {integrity: sha512-OgO1li98IWOP0AO6oktP2b1sNcH+1lkUtSLIK5SFwdQi6Uq3ULJ40u0wSUGk6vGyY7H+gGH+Tyeg1B73Zn+wOg==}
     engines: {node: '>=18'}
@@ -5137,6 +5158,10 @@ snapshots:
       - prisma
       - sql.js
       - sqlite3
+
+  '@payloadcms/email-resend@3.96.0(payload@3.96.0(graphql@16.15.0)(typescript@5.7.3))':
+    dependencies:
+      payload: 3.96.0(graphql@16.15.0)(typescript@5.7.3)
 
   '@payloadcms/graphql@3.96.0(graphql@16.15.0)(payload@3.96.0(graphql@16.15.0)(typescript@5.7.3))(typescript@5.7.3)':
     dependencies:
@@ -7884,6 +7909,10 @@ snapshots:
   strip-json-comments@3.1.1: {}
 
   strip-json-comments@5.1.0: {}
+
+  stripe@23.3.0(@types/node@22.19.9):
+    optionalDependencies:
+      '@types/node': 22.19.9
 
   strtok3@10.10.0:
     dependencies:

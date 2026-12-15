@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { conSesion, cualquiera } from '@/access'
+import { cualquiera, personal } from '@/access'
 import { revalidar } from '@/hooks/revalidar'
 
 export const Media: CollectionConfig = {
@@ -16,9 +16,9 @@ export const Media: CollectionConfig = {
   },
   access: {
     read: cualquiera,
-    create: conSesion,
-    update: conSesion,
-    delete: conSesion,
+    create: personal,
+    update: personal,
+    delete: personal,
   },
   // Una cubierta puede aparecer en libros y traducciones.
   hooks: revalidar('libros', 'traducciones'),

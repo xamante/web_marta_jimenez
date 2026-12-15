@@ -11,9 +11,12 @@ export function Pie() {
           Representación: Ella Sher Literary Agency,{' '}
           <a href="mailto:ella@ellasher.com">ella@ellasher.com</a>
         </p>
-        <p>
+        <p className="flex flex-wrap justify-center gap-x-8 gap-y-3">
           <Link className="versalitas enlace-discreto" href="/sobre-mi#contacto">
             Contacto
+          </Link>
+          <Link className="versalitas enlace-discreto" href="/cuenta">
+            Mi cuenta
           </Link>
         </p>
         <p className="versalitas">© {new Date().getFullYear()} Marta Jiménez Serrano</p>

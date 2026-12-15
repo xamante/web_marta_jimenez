@@ -21,7 +21,11 @@ export const Users: CollectionConfig = {
     useAsTitle: 'email',
     defaultColumns: ['nombre', 'email', 'rol'],
   },
-  auth: true,
+  auth: {
+    // Bloqueo temporal tras varios intentos fallidos.
+    maxLoginAttempts: 5,
+    lockTime: 10 * 60 * 1000,
+  },
   access: {
     create: soloTecnico,
     read: tecnicoOPropiaCuenta,

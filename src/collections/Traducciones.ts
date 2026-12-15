@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { conSesion, cualquiera } from '@/access'
+import { cualquiera, personal } from '@/access'
 import { revalidar } from '@/hooks/revalidar'
 import { validarEnlace } from '@/lib/validar'
 
@@ -21,9 +21,9 @@ export const Traducciones: CollectionConfig = {
   orderable: true,
   access: {
     read: cualquiera,
-    create: conSesion,
-    update: conSesion,
-    delete: conSesion,
+    create: personal,
+    update: personal,
+    delete: personal,
   },
   hooks: revalidar('traducciones'),
   fields: [
