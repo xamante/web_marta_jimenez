@@ -59,100 +59,101 @@ export type SupportedTimezones =
   | 'Pacific/Guam'
   | 'Pacific/Noumea'
   | 'Pacific/Auckland'
-  | 'Pacific/Fiji';
+  | 'Pacific/Fiji'
 
 export interface Config {
   auth: {
-    alumnos: AlumnoAuthOperations;
-    users: UserAuthOperations;
-  };
-  blocks: {};
+    alumnos: AlumnoAuthOperations
+    users: UserAuthOperations
+  }
+  blocks: {}
   collections: {
-    eventos: Evento;
-    libros: Libro;
-    traducciones: Traduccion;
-    colaboraciones: Colaboracion;
-    media: Media;
-    cursos: Curso;
-    matriculas: Matricula;
-    alumnos: Alumno;
-    documentos: Documento;
-    mensajes: Mensaje;
-    users: User;
-    'payload-kv': PayloadKv;
-    'payload-locked-documents': PayloadLockedDocument;
-    'payload-preferences': PayloadPreference;
-    'payload-migrations': PayloadMigration;
-  };
-  collectionsJoins: {};
+    eventos: Evento
+    libros: Libro
+    traducciones: Traduccion
+    colaboraciones: Colaboracion
+    media: Media
+    cursos: Curso
+    matriculas: Matricula
+    alumnos: Alumno
+    documentos: Documento
+    mensajes: Mensaje
+    users: User
+    'payload-kv': PayloadKv
+    'payload-locked-documents': PayloadLockedDocument
+    'payload-preferences': PayloadPreference
+    'payload-migrations': PayloadMigration
+  }
+  collectionsJoins: {}
   collectionsSelect: {
-    eventos: EventosSelect<false> | EventosSelect<true>;
-    libros: LibrosSelect<false> | LibrosSelect<true>;
-    traducciones: TraduccionesSelect<false> | TraduccionesSelect<true>;
-    colaboraciones: ColaboracionesSelect<false> | ColaboracionesSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
-    cursos: CursosSelect<false> | CursosSelect<true>;
-    matriculas: MatriculasSelect<false> | MatriculasSelect<true>;
-    alumnos: AlumnosSelect<false> | AlumnosSelect<true>;
-    documentos: DocumentosSelect<false> | DocumentosSelect<true>;
-    mensajes: MensajesSelect<false> | MensajesSelect<true>;
-    users: UsersSelect<false> | UsersSelect<true>;
-    'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
-    'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
-    'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
-    'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
-  };
+    eventos: EventosSelect<false> | EventosSelect<true>
+    libros: LibrosSelect<false> | LibrosSelect<true>
+    traducciones: TraduccionesSelect<false> | TraduccionesSelect<true>
+    colaboraciones: ColaboracionesSelect<false> | ColaboracionesSelect<true>
+    media: MediaSelect<false> | MediaSelect<true>
+    cursos: CursosSelect<false> | CursosSelect<true>
+    matriculas: MatriculasSelect<false> | MatriculasSelect<true>
+    alumnos: AlumnosSelect<false> | AlumnosSelect<true>
+    documentos: DocumentosSelect<false> | DocumentosSelect<true>
+    mensajes: MensajesSelect<false> | MensajesSelect<true>
+    users: UsersSelect<false> | UsersSelect<true>
+    'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>
+    'payload-locked-documents':
+      PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>
+    'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>
+    'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>
+  }
   db: {
-    defaultIDType: number;
-  };
-  fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
-  locale: null;
+    defaultIDType: number
+  }
+  fallbackLocale: null
+  globals: {}
+  globalsSelect: {}
+  locale: null
   widgets: {
-    collections: CollectionsWidget;
-  };
-  user: Alumno | User;
+    collections: CollectionsWidget
+  }
+  user: Alumno | User
   jobs: {
-    tasks: unknown;
-    workflows: unknown;
-  };
+    tasks: unknown
+    workflows: unknown
+  }
 }
 export interface AlumnoAuthOperations {
   forgotPassword: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
   login: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
   registerFirstUser: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
   unlock: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
 }
 export interface UserAuthOperations {
   forgotPassword: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
   login: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
   registerFirstUser: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
   unlock: {
-    email: string;
-    password: string;
-  };
+    email: string
+    password: string
+  }
 }
 /**
  * Presentaciones, charlas y encuentros. Los eventos pasan solos al archivo de la web cuando llega su fecha.
@@ -161,12 +162,12 @@ export interface UserAuthOperations {
  * via the `definition` "eventos".
  */
 export interface Evento {
-  id: number;
-  titulo: string;
+  id: number
+  titulo: string
   /**
    * Hora local del lugar donde se celebra.
    */
-  fecha: string;
+  fecha: string
   fecha_tz:
     | 'Europe/Madrid'
     | 'Atlantic/Canary'
@@ -175,18 +176,18 @@ export interface Evento {
     | 'America/Bogota'
     | 'America/Santiago'
     | 'America/Argentina/Buenos_Aires'
-    | 'America/New_York';
-  ciudad: string;
+    | 'America/New_York'
+  ciudad: string
   /**
    * Librería, biblioteca, festival…
    */
-  lugar: string;
+  lugar: string
   /**
    * Opcional. Página con más información o con las entradas.
    */
-  enlace?: string | null;
-  updatedAt: string;
-  createdAt: string;
+  enlace?: string | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * Arrastra las filas para cambiar el orden en la web. El primer libro de la lista es el que se destaca en la portada.
@@ -195,69 +196,69 @@ export interface Evento {
  * via the `definition` "libros".
  */
 export interface Libro {
-  id: number;
-  _order?: string | null;
-  titulo: string;
+  id: number
+  _order?: string | null
+  titulo: string
   /**
    * Final de la dirección de la ficha: /libros/… Si se deja vacío se crea a partir del título. Cambiarlo rompe los enlaces que ya existan.
    */
-  slug?: string | null;
-  portada: number | Media;
+  slug?: string | null
+  portada: number | Media
   /**
    * Novela, relatos, poesía…
    */
-  genero?: string | null;
-  editorial: string;
-  anio: number;
+  genero?: string | null
+  editorial: string
+  anio: number
   /**
    * Una o dos frases que presentan el libro. También se usan al compartir la ficha.
    */
-  entradilla?: string | null;
+  entradilla?: string | null
   sinopsis?: {
     root: {
-      type: string;
+      type: string
       children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+        type: any
+        version: number
+        [k: string]: unknown
+      }[]
+      direction: ('ltr' | 'rtl') | null
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
+      indent: number
+      version: number
+    }
+    [k: string]: unknown
+  } | null
   cita?: {
     /**
      * Sin comillas: la web las añade.
      */
-    texto?: string | null;
-    autor?: string | null;
-  };
+    texto?: string | null
+    autor?: string | null
+  }
   premios?:
     | {
-        premio: string;
-        id?: string | null;
+        premio: string
+        id?: string | null
       }[]
-    | null;
+    | null
   /**
    * Botones de la ficha: librerías, editorial, primeras páginas… El primero aparece destacado.
    */
   enlaces?:
     | {
-        etiqueta: string;
-        url: string;
-        id?: string | null;
+        etiqueta: string
+        url: string
+        id?: string | null
       }[]
-    | null;
+    | null
   presentacion?: {
-    texto?: string | null;
-    url?: string | null;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
+    texto?: string | null
+    url?: string | null
+  }
+  updatedAt: string
+  createdAt: string
+  _status?: ('draft' | 'published') | null
 }
 /**
  * Cubiertas y fotografías que usa la web.
@@ -266,22 +267,22 @@ export interface Libro {
  * via the `definition` "media".
  */
 export interface Media {
-  id: number;
+  id: number
   /**
    * Opcional. La leen los lectores de pantalla. En las cubiertas no hace falta: la web usa el título del libro.
    */
-  alt?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
+  alt?: string | null
+  updatedAt: string
+  createdAt: string
+  url?: string | null
+  thumbnailURL?: string | null
+  filename?: string | null
+  mimeType?: string | null
+  filesize?: number | null
+  width?: number | null
+  height?: number | null
+  focalX?: number | null
+  focalY?: number | null
 }
 /**
  * Ediciones en otros idiomas. Arrastra las filas para cambiar el orden en la web.
@@ -290,22 +291,22 @@ export interface Media {
  * via the `definition` "traducciones".
  */
 export interface Traduccion {
-  id: number;
-  _order?: string | null;
-  titulo: string;
-  idioma: string;
-  editorial?: string | null;
+  id: number
+  _order?: string | null
+  titulo: string
+  idioma: string
+  editorial?: string | null
   /**
    * Si se indica, la traducción aparece también en la ficha de ese libro.
    */
-  libro?: (number | null) | Libro;
-  portada: number | Media;
+  libro?: (number | null) | Libro
+  portada: number | Media
   /**
    * Opcional. Página del libro en la web de la editorial.
    */
-  url?: string | null;
-  updatedAt: string;
-  createdAt: string;
+  url?: string | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * Libros de varios autores en los que participa. Se ordenan solos por año.
@@ -314,17 +315,17 @@ export interface Traduccion {
  * via the `definition` "colaboraciones".
  */
 export interface Colaboracion {
-  id: number;
-  titulo: string;
-  editorial?: string | null;
-  anio: number;
-  descripcion?: string | null;
+  id: number
+  titulo: string
+  editorial?: string | null
+  anio: number
+  descripcion?: string | null
   /**
    * Opcional. Página del libro en la web de la editorial.
    */
-  url?: string | null;
-  updatedAt: string;
-  createdAt: string;
+  url?: string | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * Cursos grabados de compra única. Arrastra las filas para cambiar el orden en la web.
@@ -333,93 +334,93 @@ export interface Colaboracion {
  * via the `definition` "cursos".
  */
 export interface Curso {
-  id: number;
-  _order?: string | null;
-  titulo: string;
+  id: number
+  _order?: string | null
+  titulo: string
   /**
    * Final de la dirección del curso: /cursos/… Si se deja vacío se crea a partir del título. Cambiarlo rompe los enlaces que ya existan.
    */
-  slug?: string | null;
+  slug?: string | null
   /**
    * Precio final en euros, con IVA incluido.
    */
-  precio: number;
+  precio: number
   /**
    * El curso sigue visible y quien lo compró mantiene su acceso, pero ya no se puede comprar.
    */
-  cerrado?: boolean | null;
+  cerrado?: boolean | null
   /**
    * Opcional. Se muestra en el catálogo y en la página del curso.
    */
-  portada?: (number | null) | Media;
+  portada?: (number | null) | Media
   /**
    * Una o dos frases para el catálogo y para compartir la página.
    */
-  resumen: string;
+  resumen: string
   /**
    * Qué se aprende, a quién va dirigido, cómo funciona. Es público.
    */
   descripcion?: {
     root: {
-      type: string;
+      type: string
       children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+        type: any
+        version: number
+        [k: string]: unknown
+      }[]
+      direction: ('ltr' | 'rtl') | null
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
+      indent: number
+      version: number
+    }
+    [k: string]: unknown
+  } | null
   /**
    * El programa es público: se ven los títulos de módulos y lecciones. El contenido de cada lección solo lo ve quien ha comprado el curso.
    */
   modulos?:
     | {
-        titulo: string;
+        titulo: string
         lecciones?:
           | {
-              titulo: string;
+              titulo: string
               /**
                * Opcional. Por ejemplo: 12 min.
                */
-              duracion?: string | null;
+              duracion?: string | null
               /**
                * Abierta para cualquiera, sin comprar el curso.
                */
-              muestra?: boolean | null;
+              muestra?: boolean | null
               /**
                * Identificador del vídeo en Bunny Stream (el «Video ID» que aparece en su panel).
                */
-              video?: string | null;
+              video?: string | null
               texto?: {
                 root: {
-                  type: string;
+                  type: string
                   children: {
-                    type: any;
-                    version: number;
-                    [k: string]: unknown;
-                  }[];
-                  direction: ('ltr' | 'rtl') | null;
-                  format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                  indent: number;
-                  version: number;
-                };
-                [k: string]: unknown;
-              } | null;
-              pdf?: (number | null) | Documento;
-              id?: string | null;
+                    type: any
+                    version: number
+                    [k: string]: unknown
+                  }[]
+                  direction: ('ltr' | 'rtl') | null
+                  format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
+                  indent: number
+                  version: number
+                }
+                [k: string]: unknown
+              } | null
+              pdf?: (number | null) | Documento
+              id?: string | null
             }[]
-          | null;
-        id?: string | null;
+          | null
+        id?: string | null
       }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
+    | null
+  updatedAt: string
+  createdAt: string
+  _status?: ('draft' | 'published') | null
 }
 /**
  * PDFs de las lecciones. No tienen dirección pública: solo los descarga quien tiene acceso al curso.
@@ -428,18 +429,18 @@ export interface Curso {
  * via the `definition` "documentos".
  */
 export interface Documento {
-  id: number;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
+  id: number
+  updatedAt: string
+  createdAt: string
+  url?: string | null
+  thumbnailURL?: string | null
+  filename?: string | null
+  mimeType?: string | null
+  filesize?: number | null
+  width?: number | null
+  height?: number | null
+  focalX?: number | null
+  focalY?: number | null
 }
 /**
  * Quién tiene acceso a qué curso. Las compras llegan solas desde Stripe. Para invitar a alguien, crea una matrícula; para quitar un acceso, cambia su estado a «Retirada».
@@ -448,24 +449,24 @@ export interface Documento {
  * via the `definition` "matriculas".
  */
 export interface Matricula {
-  id: number;
-  alumno: number | Alumno;
-  curso: number | Curso;
+  id: number
+  alumno: number | Alumno
+  curso: number | Curso
   /**
    * Una devolución en Stripe la retira automáticamente.
    */
-  estado: 'activa' | 'retirada';
-  origen: 'compra' | 'manual';
-  importe?: number | null;
-  pagadoEl?: string | null;
+  estado: 'activa' | 'retirada'
+  origen: 'compra' | 'manual'
+  importe?: number | null
+  pagadoEl?: string | null
   /**
    * Al comprar aceptó empezar el curso de inmediato y renunciar al derecho de desistimiento.
    */
-  renunciaDesistimiento?: boolean | null;
-  stripeSesion?: string | null;
-  stripePago?: string | null;
-  updatedAt: string;
-  createdAt: string;
+  renunciaDesistimiento?: boolean | null
+  stripeSesion?: string | null
+  stripePago?: string | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * Personas con cuenta en la web. Se registran ellas mismas; para dar o retirar el acceso a un curso, usa «Matrículas y ventas».
@@ -474,29 +475,29 @@ export interface Matricula {
  * via the `definition` "alumnos".
  */
 export interface Alumno {
-  id: number;
-  nombre: string;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  _verified?: boolean | null;
-  _verificationToken?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
+  id: number
+  nombre: string
+  updatedAt: string
+  createdAt: string
+  email: string
+  resetPasswordToken?: string | null
+  resetPasswordExpiration?: string | null
+  salt?: string | null
+  hash?: string | null
+  resetPasswordRequestedAt?: string | null
+  _verified?: boolean | null
+  _verificationToken?: string | null
+  loginAttempts?: number | null
+  lockUntil?: string | null
   sessions?:
     | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
+        id: string
+        createdAt?: string | null
+        expiresAt: string
       }[]
-    | null;
-  password?: string | null;
-  collection: 'alumnos';
+    | null
+  password?: string | null
+  collection: 'alumnos'
 }
 /**
  * Mensajes recibidos desde el formulario de contacto de la web.
@@ -505,436 +506,436 @@ export interface Alumno {
  * via the `definition` "mensajes".
  */
 export interface Mensaje {
-  id: number;
-  nombre: string;
-  email: string;
-  mensaje: string;
-  updatedAt: string;
-  createdAt: string;
+  id: number
+  nombre: string
+  email: string
+  mensaje: string
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
-  id: number;
-  nombre?: string | null;
+  id: number
+  nombre?: string | null
   /**
    * La autora gestiona el contenido. El técnico, además, administra los usuarios.
    */
-  rol: 'autora' | 'tecnico';
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
+  rol: 'autora' | 'tecnico'
+  updatedAt: string
+  createdAt: string
+  email: string
+  resetPasswordToken?: string | null
+  resetPasswordExpiration?: string | null
+  salt?: string | null
+  hash?: string | null
+  resetPasswordRequestedAt?: string | null
+  loginAttempts?: number | null
+  lockUntil?: string | null
   sessions?:
     | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
+        id: string
+        createdAt?: string | null
+        expiresAt: string
       }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
+    | null
+  password?: string | null
+  collection: 'users'
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: number;
-  key: string;
+  id: number
+  key: string
   data:
     | {
-        [k: string]: unknown;
+        [k: string]: unknown
       }
     | unknown[]
     | string
     | number
     | boolean
-    | null;
+    | null
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: number;
+  id: number
   document?:
     | ({
-        relationTo: 'eventos';
-        value: number | Evento;
+        relationTo: 'eventos'
+        value: number | Evento
       } | null)
     | ({
-        relationTo: 'libros';
-        value: number | Libro;
+        relationTo: 'libros'
+        value: number | Libro
       } | null)
     | ({
-        relationTo: 'traducciones';
-        value: number | Traduccion;
+        relationTo: 'traducciones'
+        value: number | Traduccion
       } | null)
     | ({
-        relationTo: 'colaboraciones';
-        value: number | Colaboracion;
+        relationTo: 'colaboraciones'
+        value: number | Colaboracion
       } | null)
     | ({
-        relationTo: 'media';
-        value: number | Media;
+        relationTo: 'media'
+        value: number | Media
       } | null)
     | ({
-        relationTo: 'cursos';
-        value: number | Curso;
+        relationTo: 'cursos'
+        value: number | Curso
       } | null)
     | ({
-        relationTo: 'matriculas';
-        value: number | Matricula;
+        relationTo: 'matriculas'
+        value: number | Matricula
       } | null)
     | ({
-        relationTo: 'alumnos';
-        value: number | Alumno;
+        relationTo: 'alumnos'
+        value: number | Alumno
       } | null)
     | ({
-        relationTo: 'documentos';
-        value: number | Documento;
+        relationTo: 'documentos'
+        value: number | Documento
       } | null)
     | ({
-        relationTo: 'mensajes';
-        value: number | Mensaje;
+        relationTo: 'mensajes'
+        value: number | Mensaje
       } | null)
     | ({
-        relationTo: 'users';
-        value: number | User;
-      } | null);
-  globalSlug?: string | null;
+        relationTo: 'users'
+        value: number | User
+      } | null)
+  globalSlug?: string | null
   user:
     | {
-        relationTo: 'alumnos';
-        value: number | Alumno;
+        relationTo: 'alumnos'
+        value: number | Alumno
       }
     | {
-        relationTo: 'users';
-        value: number | User;
-      };
-  updatedAt: string;
-  createdAt: string;
+        relationTo: 'users'
+        value: number | User
+      }
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: number;
+  id: number
   user:
     | {
-        relationTo: 'alumnos';
-        value: number | Alumno;
+        relationTo: 'alumnos'
+        value: number | Alumno
       }
     | {
-        relationTo: 'users';
-        value: number | User;
-      };
-  key?: string | null;
+        relationTo: 'users'
+        value: number | User
+      }
+  key?: string | null
   value?:
     | {
-        [k: string]: unknown;
+        [k: string]: unknown
       }
     | unknown[]
     | string
     | number
     | boolean
-    | null;
-  updatedAt: string;
-  createdAt: string;
+    | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: number;
-  name?: string | null;
-  batch?: number | null;
-  updatedAt: string;
-  createdAt: string;
+  id: number
+  name?: string | null
+  batch?: number | null
+  updatedAt: string
+  createdAt: string
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "eventos_select".
  */
 export interface EventosSelect<T extends boolean = true> {
-  titulo?: T;
-  fecha?: T;
-  fecha_tz?: T;
-  ciudad?: T;
-  lugar?: T;
-  enlace?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  titulo?: T
+  fecha?: T
+  fecha_tz?: T
+  ciudad?: T
+  lugar?: T
+  enlace?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "libros_select".
  */
 export interface LibrosSelect<T extends boolean = true> {
-  _order?: T;
-  titulo?: T;
-  slug?: T;
-  portada?: T;
-  genero?: T;
-  editorial?: T;
-  anio?: T;
-  entradilla?: T;
-  sinopsis?: T;
+  _order?: T
+  titulo?: T
+  slug?: T
+  portada?: T
+  genero?: T
+  editorial?: T
+  anio?: T
+  entradilla?: T
+  sinopsis?: T
   cita?:
     | T
     | {
-        texto?: T;
-        autor?: T;
-      };
+        texto?: T
+        autor?: T
+      }
   premios?:
     | T
     | {
-        premio?: T;
-        id?: T;
-      };
+        premio?: T
+        id?: T
+      }
   enlaces?:
     | T
     | {
-        etiqueta?: T;
-        url?: T;
-        id?: T;
-      };
+        etiqueta?: T
+        url?: T
+        id?: T
+      }
   presentacion?:
     | T
     | {
-        texto?: T;
-        url?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
+        texto?: T
+        url?: T
+      }
+  updatedAt?: T
+  createdAt?: T
+  _status?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "traducciones_select".
  */
 export interface TraduccionesSelect<T extends boolean = true> {
-  _order?: T;
-  titulo?: T;
-  idioma?: T;
-  editorial?: T;
-  libro?: T;
-  portada?: T;
-  url?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  _order?: T
+  titulo?: T
+  idioma?: T
+  editorial?: T
+  libro?: T
+  portada?: T
+  url?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "colaboraciones_select".
  */
 export interface ColaboracionesSelect<T extends boolean = true> {
-  titulo?: T;
-  editorial?: T;
-  anio?: T;
-  descripcion?: T;
-  url?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  titulo?: T
+  editorial?: T
+  anio?: T
+  descripcion?: T
+  url?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
+  alt?: T
+  updatedAt?: T
+  createdAt?: T
+  url?: T
+  thumbnailURL?: T
+  filename?: T
+  mimeType?: T
+  filesize?: T
+  width?: T
+  height?: T
+  focalX?: T
+  focalY?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "cursos_select".
  */
 export interface CursosSelect<T extends boolean = true> {
-  _order?: T;
-  titulo?: T;
-  slug?: T;
-  precio?: T;
-  cerrado?: T;
-  portada?: T;
-  resumen?: T;
-  descripcion?: T;
+  _order?: T
+  titulo?: T
+  slug?: T
+  precio?: T
+  cerrado?: T
+  portada?: T
+  resumen?: T
+  descripcion?: T
   modulos?:
     | T
     | {
-        titulo?: T;
+        titulo?: T
         lecciones?:
           | T
           | {
-              titulo?: T;
-              duracion?: T;
-              muestra?: T;
-              video?: T;
-              texto?: T;
-              pdf?: T;
-              id?: T;
-            };
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
+              titulo?: T
+              duracion?: T
+              muestra?: T
+              video?: T
+              texto?: T
+              pdf?: T
+              id?: T
+            }
+        id?: T
+      }
+  updatedAt?: T
+  createdAt?: T
+  _status?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "matriculas_select".
  */
 export interface MatriculasSelect<T extends boolean = true> {
-  alumno?: T;
-  curso?: T;
-  estado?: T;
-  origen?: T;
-  importe?: T;
-  pagadoEl?: T;
-  renunciaDesistimiento?: T;
-  stripeSesion?: T;
-  stripePago?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  alumno?: T
+  curso?: T
+  estado?: T
+  origen?: T
+  importe?: T
+  pagadoEl?: T
+  renunciaDesistimiento?: T
+  stripeSesion?: T
+  stripePago?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "alumnos_select".
  */
 export interface AlumnosSelect<T extends boolean = true> {
-  nombre?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  _verified?: T;
-  _verificationToken?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
+  nombre?: T
+  updatedAt?: T
+  createdAt?: T
+  email?: T
+  resetPasswordToken?: T
+  resetPasswordExpiration?: T
+  salt?: T
+  hash?: T
+  resetPasswordRequestedAt?: T
+  _verified?: T
+  _verificationToken?: T
+  loginAttempts?: T
+  lockUntil?: T
   sessions?:
     | T
     | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
+        id?: T
+        createdAt?: T
+        expiresAt?: T
+      }
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "documentos_select".
  */
 export interface DocumentosSelect<T extends boolean = true> {
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
+  updatedAt?: T
+  createdAt?: T
+  url?: T
+  thumbnailURL?: T
+  filename?: T
+  mimeType?: T
+  filesize?: T
+  width?: T
+  height?: T
+  focalX?: T
+  focalY?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "mensajes_select".
  */
 export interface MensajesSelect<T extends boolean = true> {
-  nombre?: T;
-  email?: T;
-  mensaje?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  nombre?: T
+  email?: T
+  mensaje?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
-  nombre?: T;
-  rol?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
+  nombre?: T
+  rol?: T
+  updatedAt?: T
+  createdAt?: T
+  email?: T
+  resetPasswordToken?: T
+  resetPasswordExpiration?: T
+  salt?: T
+  hash?: T
+  resetPasswordRequestedAt?: T
+  loginAttempts?: T
+  lockUntil?: T
   sessions?:
     | T
     | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
+        id?: T
+        createdAt?: T
+        expiresAt?: T
+      }
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
-  key?: T;
-  data?: T;
+  key?: T
+  data?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents_select".
  */
 export interface PayloadLockedDocumentsSelect<T extends boolean = true> {
-  document?: T;
-  globalSlug?: T;
-  user?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  document?: T
+  globalSlug?: T
+  user?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-preferences_select".
  */
 export interface PayloadPreferencesSelect<T extends boolean = true> {
-  user?: T;
-  key?: T;
-  value?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  user?: T
+  key?: T
+  value?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-migrations_select".
  */
 export interface PayloadMigrationsSelect<T extends boolean = true> {
-  name?: T;
-  batch?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  name?: T
+  batch?: T
+  updatedAt?: T
+  createdAt?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -942,18 +943,17 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface CollectionsWidget {
   data?: {
-    [k: string]: unknown;
-  };
-  width: 'full';
+    [k: string]: unknown
+  }
+  width: 'full'
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {
-  [k: string]: unknown;
+  [k: string]: unknown
 }
-
 
 declare module 'payload' {
   export interface GeneratedTypes extends Config {}
