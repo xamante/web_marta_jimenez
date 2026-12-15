@@ -41,16 +41,17 @@ La web queda en `http://localhost:3000` y el panel en `http://localhost:3000/adm
 
 ## Comandos
 
-| Comando                   | Qué hace                                                |
-| ------------------------- | ------------------------------------------------------- |
-| `pnpm dev`                | Servidor de desarrollo                                  |
-| `pnpm build`              | Compilación de producción. No necesita la base de datos |
-| `pnpm start`              | Sirve la compilación de producción                      |
-| `pnpm lint`               | ESLint                                                  |
-| `pnpm typecheck`          | Comprobación de tipos                                   |
-| `pnpm seed`               | Carga inicial del panel. Solo rellena lo que esté vacío |
-| `pnpm generate:types`     | Regenera los tipos de Payload tras cambiar colecciones  |
-| `pnpm generate:importmap` | Regenera el mapa de componentes propios del panel       |
+| Comando                                | Qué hace                                                |
+| -------------------------------------- | ------------------------------------------------------- |
+| `pnpm dev`                             | Servidor de desarrollo                                  |
+| `pnpm build`                           | Compilación de producción. No necesita la base de datos |
+| `pnpm start`                           | Sirve la compilación de producción                      |
+| `pnpm lint`                            | ESLint                                                  |
+| `pnpm typecheck`                       | Comprobación de tipos                                   |
+| `pnpm seed`                            | Carga inicial del panel. Solo rellena lo que esté vacío |
+| `pnpm payload migrate:create <nombre>` | Crea una migración tras cambiar colecciones             |
+| `pnpm generate:types`                  | Regenera los tipos de Payload tras cambiar colecciones  |
+| `pnpm generate:importmap`              | Regenera el mapa de componentes propios del panel       |
 
 ## Contenido
 
@@ -103,22 +104,50 @@ Configuración en los servicios externos:
 | `src/content/textos/`    | Cuerpo de los textos que se leen completos en la web |
 | `src/content/charlas.ts` | Charlas, presentaciones y televisión                 |
 
-El formulario de contacto de `/sobre-mi` guarda los mensajes en la sección «Mensajes» del panel. Todavía no envía avisos por correo.
+El formulario de contacto de `/sobre-mi` guarda los mensajes en la sección «Mensajes» del panel. Si `CONTACT_TO` tiene una dirección, además avisa por correo de cada mensaje.
+
+Los textos legales (`/aviso-legal`, `/privacidad` y `/condiciones`) están en `src/app/(frontend)` y toman los datos de la titular de `src/content/legal.ts`. Mientras no estén revisados se muestran como borrador y no se indexan.
 
 Las direcciones de la web anterior se redirigen a las nuevas en `next.config.ts`.
 
+## Despliegue
+
+Pensado para Railway, pero vale para cualquier alojamiento con Node, Postgres y un disco persistente.
+
+1. **Servicio.** Crear un servicio a partir de este repositorio (rama `main`). Compilación: `pnpm build`. Arranque: `pnpm start`.
+2. **Base de datos.** Añadir un Postgres y pasar su dirección en `DATABASE_URL`.
+3. **Disco.** Añadir un volumen, montarlo en `/data` y poner `ALMACEN_DIR=/data`. Ahí se guardan las imágenes y los PDFs. Sin volumen se pierden en cada despliegue.
+4. **Variables.** Las de `.env.example`. `PAYLOAD_SECRET` debe ser un valor largo y aleatorio que no cambie. `NEXT_PUBLIC_SITE_URL` es la dirección pública y se lee al compilar: si cambia (por ejemplo, al pasar del dominio de pruebas al definitivo), hay que volver a desplegar.
+5. **Comprobación de salud.** Ruta `/salud`. Responde 200 cuando la web arranca y llega a la base de datos.
+6. **Primera vez.** Al arrancar con la base de datos vacía, la web crea las tablas y carga los libros y la agenda iniciales. Después hay que entrar en `/admin` y crear la primera cuenta, que es la del técnico.
+
+No hay archivo de configuración de Railway en el repositorio: estos ajustes se hacen en su panel.
+
+### Cambios en la base de datos
+
+En desarrollo, Payload ajusta las tablas solo. En producción las tablas solo cambian con migraciones, que se aplican al arrancar. Por eso, **cada vez que se cambie una colección** hay que crear una migración y subirla con el cambio:
+
+```bash
+pnpm payload migrate:create nombre-del-cambio
+```
+
+### Antes de abrir al público
+
+- Rellenar `src/content/legal.ts` con los datos de la titular, revisar los tres textos legales con la gestoría y poner `revisado: true`.
+- Stripe: pasar a las claves reales, crear el webhook del dominio definitivo y activar el envío de recibos por correo.
+- Resend: verificar el dominio del remitente.
+- Copia de seguridad de la web anterior y cambio de dominio.
+- Programar copias de seguridad de la base de datos y del volumen.
+
 ## Estado
 
-Fase 4 de 5: web pública, panel para Agenda y Libros, y cursos con cuentas, compra y acceso. Queda pendiente el lanzamiento (fase 5).
+Fase 5 de 5, en curso: la web está completa y preparada para desplegar. Falta desplegarla, probar con cuentas reales y cambiar el dominio.
 
-Lo que falta por probar con cuentas reales: el pago en Stripe (en local se ha probado con un Stripe simulado y avisos firmados) y la reproducción en Bunny (se ha comprobado la firma, no el reproductor).
+Lo que falta por probar con cuentas reales: el pago en Stripe (en local se ha probado con un Stripe simulado y avisos firmados), la reproducción en Bunny (se ha comprobado la firma, no el reproductor) y el envío de correos con Resend.
 
-Pendiente para el despliegue:
+Pendiente:
 
-- **Migraciones.** En desarrollo Payload ajusta las tablas solo. En producción hay que generar y aplicar migraciones (`pnpm payload migrate:create` y `pnpm payload migrate`).
-- **Archivos.** Las imágenes se guardan en la carpeta `media/` del servidor y los PDFs de los cursos en `documentos/`. En producción necesitan un volumen persistente o un almacenamiento externo.
-- **Freno de intentos.** `src/lib/limite.ts` cuenta en la memoria de una sola instancia y lee la dirección de quien visita de `x-real-ip`. Hay que confirmar que el alojamiento envía esa cabecera.
-- **Panel.** Verificación en dos pasos para las cuentas del panel.
-- **Textos legales.** Condiciones de compra, privacidad y aviso legal, enlazados desde el registro y la compra.
+- **Verificación en dos pasos** para las cuentas del panel.
+- **Freno de intentos.** `src/lib/limite.ts` cuenta en la memoria de una sola instancia y lee la dirección de quien visita de `x-real-ip` y, si no está, de `x-forwarded-for`. Hay que confirmar en el alojamiento que llegan bien.
 
 Los nueve relatos y columnas que la web anterior alojaba completos se leen en `/textos/<slug>`. Cada uno es un archivo en `src/content/textos`, con un párrafo por bloque y las cursivas entre asteriscos.

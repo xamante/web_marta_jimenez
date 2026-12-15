@@ -53,8 +53,16 @@ export default async function Registro({ searchParams }: Props) {
           casillas={[
             {
               nombre: 'privacidad',
-              etiqueta:
-                'Acepto que se guarden mi nombre y mi correo para gestionar mi cuenta y mis compras.',
+              etiqueta: (
+                <>
+                  Acepto que se guarden mi nombre y mi correo para gestionar mi cuenta y mis
+                  compras, como explica la{' '}
+                  <Link href="/privacidad" target="_blank">
+                    política de privacidad
+                  </Link>
+                  .
+                </>
+              ),
             },
           ]}
           cerrarAlTerminar

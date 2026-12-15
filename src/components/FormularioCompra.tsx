@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 import { comprar } from '@/app/(frontend)/cuenta/acciones'
 
 import { Formulario } from './Formulario'
@@ -13,8 +15,16 @@ export function FormularioCompra({ curso, precio }: { curso: string; precio: str
       casillas={[
         {
           nombre: 'renuncia',
-          etiqueta:
-            'Quiero acceder al curso nada más comprarlo y entiendo que, al hacerlo, renuncio al derecho de desistimiento de 14 días.',
+          etiqueta: (
+            <>
+              Quiero acceder al curso nada más comprarlo y entiendo que, al hacerlo, renuncio al
+              derecho de desistimiento de 14 días. He leído las{' '}
+              <Link href="/condiciones" target="_blank">
+                condiciones de compra
+              </Link>
+              .
+            </>
+          ),
         },
       ]}
       enviando="Abriendo el pago…"

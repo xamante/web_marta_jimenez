@@ -17,7 +17,7 @@ function plantilla({
   boton?: { texto: string; url: string }
 }) {
   const cuerpo = parrafos
-    .map((parrafo) => `<p style="margin:0 0 16px">${escapar(parrafo)}</p>`)
+    .map((parrafo) => `<p style="margin:0 0 16px;white-space:pre-line">${escapar(parrafo)}</p>`)
     .join('')
   const accion = boton
     ? `<p style="margin:28px 0"><a href="${escapar(boton.url)}" style="display:inline-block;padding:12px 24px;background:#A52B31;color:#F9EFDD;text-decoration:none;letter-spacing:0.12em;text-transform:uppercase;font-size:13px">${escapar(boton.texto)}</a></p><p style="margin:0 0 16px;font-size:14px">Si el botón no funciona, copia esta dirección en el navegador:<br>${escapar(boton.url)}</p>`
@@ -73,5 +73,18 @@ export const correoCompra = {
         'El recibo del pago te llega en un correo aparte.',
       ],
       boton: { texto: 'Ir al curso', url: `${urlSitio}/cursos/${slug}` },
+    }),
+}
+
+export const correoContacto = {
+  asunto: (nombre: string) => `Mensaje de ${nombre} desde la web`,
+  html: ({ nombre, email, mensaje }: { nombre: string; email: string; mensaje: string }) =>
+    plantilla({
+      titulo: 'Mensaje desde la web',
+      parrafos: [
+        `De: ${nombre} (${email})`,
+        ...mensaje.split(/\n{2,}/).map((parrafo) => parrafo.trim()),
+        'Puedes contestar directamente a este correo. El mensaje también está guardado en el panel, en «Mensajes».',
+      ],
     }),
 }

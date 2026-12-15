@@ -18,6 +18,7 @@ import { Media } from './collections/Media'
 import { Mensajes } from './collections/Mensajes'
 import { Traducciones } from './collections/Traducciones'
 import { Users } from './collections/Users'
+import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -73,7 +74,33 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },
+    migrationDir: path.resolve(dirname, 'migrations'),
+    // En producción, las migraciones pendientes se aplican al arrancar.
+    prodMigrations: migrations,
   }),
   sharp,
   plugins: [],
+  /**
+   * Primera puesta en marcha en producción: con la base de datos recién creada (sin
+   * cuentas del panel ni libros) se carga el contenido inicial. Después no vuelve a
+   * ejecutarse, aunque se vacíe una sección.
+   */
+  onInit: async (payload) => {
+    if (process.env.NODE_ENV !== 'production') return
+
+    try {
+      const [cuentas, libros] = await Promise.all([
+        payload.count({ collection: 'users' }),
+        payload.count({ collection: 'libros' }),
+      ])
+
+      if (cuentas.totalDocs || libros.totalDocs) return
+
+      const { cargarContenidoInicial } = await import('./seed/cargar')
+
+      await cargarContenidoInicial(payload)
+    } catch (error) {
+      payload.logger.error({ err: error }, 'No se pudo cargar el contenido inicial.')
+    }
+  },
 })

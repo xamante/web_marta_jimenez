@@ -19,6 +19,17 @@ export function Pie() {
             Mi cuenta
           </Link>
         </p>
+        <p className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-[0.85rem]">
+          <Link className="enlace-discreto" href="/aviso-legal">
+            Aviso legal
+          </Link>
+          <Link className="enlace-discreto" href="/privacidad">
+            Privacidad
+          </Link>
+          <Link className="enlace-discreto" href="/condiciones">
+            Condiciones de compra
+          </Link>
+        </p>
         <p className="versalitas">© {new Date().getFullYear()} Marta Jiménez Serrano</p>
       </div>
     </footer>
