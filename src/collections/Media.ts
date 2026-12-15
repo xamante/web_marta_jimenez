@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { cualquiera, personal } from '@/access'
 import { revalidar } from '@/hooks/revalidar'
+import { carpetaDeArchivos } from '@/lib/almacen'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -36,5 +37,6 @@ export const Media: CollectionConfig = {
   ],
   upload: {
     mimeTypes: ['image/*'],
+    staticDir: carpetaDeArchivos('media'),
   },
 }

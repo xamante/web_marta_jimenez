@@ -25,6 +25,7 @@ const eslintConfig = defineConfig([
     // Archivos generados por Payload.
     'src/payload-types.ts',
     'src/app/(payload)/**',
+    'src/migrations/**',
   ]),
 ])
 

@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { nadie, personal } from '@/access'
+import { correoContacto } from '@/lib/correos'
 
 /**
  * Mensajes del formulario de contacto.
@@ -25,6 +26,30 @@ export const Mensajes: CollectionConfig = {
     read: personal,
     update: nadie,
     delete: personal,
+  },
+  hooks: {
+    afterChange: [
+      // Aviso por correo de cada mensaje nuevo, si hay una dirección configurada.
+      async ({ doc, operation, req }) => {
+        const destino = process.env.CONTACT_TO
+
+        if (operation !== 'create' || !destino) return doc
+
+        try {
+          await req.payload.sendEmail({
+            to: destino,
+            replyTo: doc.email,
+            subject: correoContacto.asunto(doc.nombre),
+            html: correoContacto.html(doc),
+          })
+        } catch (error) {
+          // El mensaje ya está guardado en el panel: un fallo del correo no lo pierde.
+          req.payload.logger.error({ err: error }, 'No se pudo avisar por correo de un mensaje.')
+        }
+
+        return doc
+      },
+    ],
   },
   fields: [
     {

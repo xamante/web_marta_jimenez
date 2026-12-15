@@ -1,6 +1,7 @@
 import type { Access, CollectionConfig, Where } from 'payload'
 
 import { esAlumno, esPersonal, personal } from '@/access'
+import { carpetaDeArchivos } from '@/lib/almacen'
 
 /**
  * Un PDF solo se sirve a quien puede verlo: el personal, quien tiene matrícula activa en
@@ -73,6 +74,6 @@ export const Documentos: CollectionConfig = {
   fields: [],
   upload: {
     mimeTypes: ['application/pdf'],
-    staticDir: 'documentos',
+    staticDir: carpetaDeArchivos('documentos'),
   },
 }
