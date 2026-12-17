@@ -1,5 +1,8 @@
 import type { ServerProps } from 'payload'
 
+import { esTecnico } from '@/access'
+import { almacenPersistente } from '@/lib/almacen'
+
 const accesos = [
   { href: '/admin/collections/eventos/create', texto: 'Añadir un evento' },
   { href: '/admin/collections/libros/create', texto: 'Añadir un libro' },
@@ -18,6 +21,14 @@ export function Bienvenida({ user }: ServerProps) {
         Desde aquí se actualizan la agenda y los libros de la web. Los cambios se ven en la web nada
         más guardar.
       </p>
+      {/* Aviso para el técnico: sin disco persistente, lo que se suba se pierde al desplegar. */}
+      {esTecnico(user ?? null) && !almacenPersistente() ? (
+        <p className="bienvenida__aviso" role="alert">
+          Las imágenes y los PDFs se están guardando en un disco temporal y se perderán en el
+          próximo despliegue. Falta montar un volumen en el alojamiento y poner su ruta en la
+          variable <code>ALMACEN_DIR</code>.
+        </p>
+      ) : null}
       <ul className="bienvenida__accesos">
         {accesos.map((acceso) => (
           <li key={acceso.href}>

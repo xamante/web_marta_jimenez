@@ -116,7 +116,7 @@ Pensado para Railway, pero vale para cualquier alojamiento con Node, Postgres y 
 
 1. **Servicio.** Crear un servicio a partir de este repositorio (rama `main`). Compilación: `pnpm build`. Arranque: `pnpm start`.
 2. **Base de datos.** Añadir un Postgres y pasar su dirección en `DATABASE_URL`.
-3. **Disco.** Añadir un volumen, montarlo en `/data` y poner `ALMACEN_DIR=/data`. Ahí se guardan las imágenes y los PDFs. Sin volumen se pierden en cada despliegue.
+3. **Disco.** Añadir un volumen, montarlo en `/data` y poner `ALMACEN_DIR=/data`. Ahí se guardan las imágenes y los PDFs. Sin volumen se pierden en cada despliegue: la web lo avisa en el registro del servidor y, al técnico, en el inicio del panel. Las cubiertas iniciales se reponen solas al arrancar si falta su archivo; lo que se haya subido desde el panel no se puede recuperar.
 4. **Variables.** Las de `.env.example`. `PAYLOAD_SECRET` debe ser un valor largo y aleatorio que no cambie. `NEXT_PUBLIC_SITE_URL` es la dirección pública y se lee al compilar: si cambia (por ejemplo, al pasar del dominio de pruebas al definitivo), hay que volver a desplegar.
 5. **Comprobación de salud.** Ruta `/salud`. Responde 200 cuando la web arranca y llega a la base de datos.
 6. **Primera vez.** Al arrancar con la base de datos vacía, la web crea las tablas y carga los libros y la agenda iniciales. Después hay que entrar en `/admin` y crear la primera cuenta, que es la del técnico.
