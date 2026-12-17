@@ -19,7 +19,7 @@ export const Eventos: CollectionConfig = {
     useAsTitle: 'titulo',
     defaultColumns: ['titulo', 'fecha', 'ciudad', 'lugar'],
     description:
-      'Presentaciones, charlas y encuentros. Los eventos pasan solos al archivo de la web cuando llega su fecha.',
+      'Presentaciones, charlas y encuentros. La web solo muestra los próximos: cada evento deja de verse solo cuando pasa su fecha.',
   },
   defaultSort: '-fecha',
   access: {

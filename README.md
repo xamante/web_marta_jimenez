@@ -70,7 +70,7 @@ La web queda en `http://localhost:3000` y el panel en `http://localhost:3000/adm
 | Documentos                     | PDFs de las lecciones                              |
 
 - **Al guardar, la web se actualiza sola.** Las consultas de `src/lib/datos.ts` se guardan en caché y los hooks de `src/hooks/revalidar.ts` la caducan con cada cambio.
-- **Agenda.** Cada evento lleva la hora local y la zona horaria del lugar. Los eventos pasan solos al archivo al llegar su fecha.
+- **Agenda.** Cada evento lleva la hora local y la zona horaria del lugar. La web solo muestra los próximos: cada evento deja de verse solo al pasar su fecha, y sigue guardado en el panel.
 - **Libros.** Tienen borradores: «Guardar borrador» no cambia la web y «Publicar cambios» sí. El botón de vista previa abre la ficha con lo último guardado y solo funciona con sesión en el panel. El orden de la lista se cambia arrastrando; el primero es el destacado de la portada.
 - **Roles.** La autora gestiona el contenido, los mensajes y su propia cuenta. El técnico, además, crea usuarios y cambia sus roles.
 
@@ -98,11 +98,11 @@ Configuración en los servicios externos:
 
 ### Lo que sigue en archivos
 
-| Archivo                  | Qué contiene                                         |
-| ------------------------ | ---------------------------------------------------- |
-| `src/content/textos.ts`  | Columnas y relatos publicados en prensa              |
-| `src/content/textos/`    | Cuerpo de los textos que se leen completos en la web |
-| `src/content/charlas.ts` | Charlas, presentaciones y televisión                 |
+| Archivo                 | Qué contiene                                         |
+| ----------------------- | ---------------------------------------------------- |
+| `src/content/textos.ts` | Columnas y relatos publicados en prensa              |
+| `src/content/textos/`   | Cuerpo de los textos que se leen completos en la web |
+| `src/content/medios.ts` | Televisión y radio                                   |
 
 El formulario de contacto de `/sobre-mi` guarda los mensajes en la sección «Mensajes» del panel. Si `CONTACT_TO` tiene una dirección, además avisa por correo de cada mensaje.
 

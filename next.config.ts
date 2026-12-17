@@ -43,9 +43,12 @@ const nextConfig: NextConfig = {
       '/la-edad-ligera': '/libros/la-edad-ligera',
       '/otros-libros': '/libros#otros',
       '/articulos-y-relatos': '/textos',
-      '/television': '/charlas#television',
+      '/television': '/television-y-radio',
       '/biografia': '/sobre-mi',
     }
+
+    // «Charlas» pasó a ser «Televisión y radio».
+    antiguas['/charlas'] = '/television-y-radio'
 
     // Textos que la web anterior publicaba en la raíz y ahora viven en /textos.
     const textos = [

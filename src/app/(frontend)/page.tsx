@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic'
 export default async function Inicio() {
   const [libros, agenda] = await Promise.all([obtenerLibros(), obtenerAgenda()])
   const ultimo = libros.at(0)
-  const proximos = agenda.proximos.slice(0, 3)
+  const proximos = agenda.slice(0, 3)
 
   return (
     <>
