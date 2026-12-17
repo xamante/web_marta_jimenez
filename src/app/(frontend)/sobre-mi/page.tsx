@@ -30,7 +30,7 @@ export default function SobreMi() {
         </div>
 
         <div className="mx-auto w-full max-w-lectura space-y-6">
-          <p className="text-[1.15rem] leading-normal">
+          <p>
             Marta Jiménez Serrano (Madrid, 1990) es licenciada en Filología Hispánica y máster en
             Estudios Literarios y Letras Modernas. Es autora del poemario <em>La edad ligera</em>{' '}
             (2021), que fue accésit del Premio Adonáis 2020; de la novela{' '}
