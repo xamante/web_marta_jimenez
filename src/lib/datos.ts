@@ -144,17 +144,12 @@ const obtenerEventos = unstable_cache(
 )
 
 /**
- * La agenda separada en lo que viene y lo que ya pasó. El corte se calcula en cada visita,
- * así que los eventos pasan solos al archivo.
+ * Próximos eventos, del más cercano al más lejano. El corte se calcula en cada visita,
+ * así que un evento deja de verse solo cuando pasa su fecha.
  */
 export async function obtenerAgenda(ahora = new Date()) {
   const eventos = await obtenerEventos()
   const instante = ahora.toISOString()
 
-  return {
-    // Del más cercano al más lejano.
-    proximos: eventos.filter((evento) => evento.fecha >= instante),
-    // Del más reciente al más antiguo.
-    pasados: eventos.filter((evento) => evento.fecha < instante).reverse(),
-  }
+  return eventos.filter((evento) => evento.fecha >= instante)
 }

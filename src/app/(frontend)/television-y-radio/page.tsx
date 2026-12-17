@@ -4,41 +4,20 @@ import { CabeceraPagina } from '@/components/CabeceraPagina'
 import { ListaPiezas } from '@/components/ListaPiezas'
 import { MarcoBlanche } from '@/components/MarcoBlanche'
 import { TituloSeccion } from '@/components/TituloSeccion'
-import { charlas, television } from '@/content/charlas'
+import { radio, television } from '@/content/medios'
 
 export const metadata: Metadata = {
-  title: 'Charlas y medios',
+  title: 'Televisión y radio',
   description:
-    'Presentaciones, clubes de lectura y conversaciones con Marta Jiménez Serrano, y su colaboración en Ovejas eléctricas (RTVE).',
+    'Programas de televisión y radio con Marta Jiménez Serrano, como Ovejas eléctricas (RTVE).',
 }
 
-const formatoFecha = new Intl.DateTimeFormat('es-ES', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-})
-
-export default function Charlas() {
+export default function TelevisionYRadio() {
   return (
     <>
-      <CabeceraPagina etiqueta="Con Marta Jiménez Serrano" titulo="Charlas y medios" />
+      <CabeceraPagina etiqueta="Con Marta Jiménez Serrano" titulo="Televisión y radio" />
 
-      <section className="mx-auto mt-16 max-w-[50rem] px-6 md:mt-20">
-        <ListaPiezas
-          piezas={charlas.map((charla) => ({
-            titulo: charla.titulo,
-            etiqueta: charla.fecha
-              ? formatoFecha.format(new Date(charla.fecha)).replace('.', '')
-              : charla.etiquetaFecha,
-            descripcion: charla.descripcion,
-            url: charla.url,
-            accion: 'Ver vídeo',
-          }))}
-        />
-      </section>
-
-      <section aria-labelledby="television" className="mx-auto mt-24 max-w-[46rem] px-6 md:mt-32">
+      <section aria-labelledby="television" className="mx-auto mt-16 max-w-[46rem] px-6 md:mt-20">
         <TituloSeccion id="television">Televisión</TituloSeccion>
         <MarcoBlanche>
           <div className="px-9 py-14 md:px-16 md:py-16">
@@ -53,12 +32,28 @@ export default function Charlas() {
             </div>
             <p className="mt-8 text-center">
               <a className="boton" href={television.url} rel="noopener noreferrer" target="_blank">
-                Ver en RTVE
+                {television.accion}
               </a>
             </p>
           </div>
         </MarcoBlanche>
       </section>
+
+      {/* Aparece cuando hay algún programa en `src/content/medios.ts`. */}
+      {radio.length ? (
+        <section aria-labelledby="radio" className="mx-auto mt-24 max-w-[50rem] px-6 md:mt-32">
+          <TituloSeccion id="radio">Radio</TituloSeccion>
+          <ListaPiezas
+            piezas={radio.map((programa) => ({
+              titulo: programa.titulo,
+              etiqueta: programa.medio,
+              descripcion: programa.descripcion,
+              url: programa.url,
+              accion: 'Escuchar',
+            }))}
+          />
+        </section>
+      ) : null}
     </>
   )
 }

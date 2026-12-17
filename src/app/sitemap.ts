@@ -12,7 +12,15 @@ export const dynamic = 'force-dynamic'
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [libros, cursos] = await Promise.all([obtenerLibros(), obtenerCursos()])
 
-  const secciones = ['', '/libros', '/agenda', '/cursos', '/textos', '/charlas', '/sobre-mi']
+  const secciones = [
+    '',
+    '/libros',
+    '/agenda',
+    '/cursos',
+    '/textos',
+    '/television-y-radio',
+    '/sobre-mi',
+  ]
 
   // Los textos legales entran en el mapa cuando dejan de ser un borrador.
   if (legal.revisado) secciones.push('/aviso-legal', '/privacidad', '/condiciones')
