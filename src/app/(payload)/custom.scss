@@ -13,6 +13,14 @@
   color: var(--theme-elevation-800);
 }
 
+.bienvenida__aviso {
+  max-width: 38rem;
+  margin: var(--base) 0 0;
+  padding: calc(var(--base) * 0.6) calc(var(--base) * 0.8);
+  border: 1px solid var(--theme-error-500);
+  color: var(--theme-error-600);
+}
+
 .bienvenida__accesos {
   display: flex;
   flex-wrap: wrap;

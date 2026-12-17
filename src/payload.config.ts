@@ -18,6 +18,7 @@ import { Media } from './collections/Media'
 import { Mensajes } from './collections/Mensajes'
 import { Traducciones } from './collections/Traducciones'
 import { Users } from './collections/Users'
+import { almacenPersistente } from './lib/almacen'
 import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
@@ -81,12 +82,19 @@ export default buildConfig({
   sharp,
   plugins: [],
   /**
-   * Primera puesta en marcha en producción: con la base de datos recién creada (sin
-   * cuentas del panel ni libros) se carga el contenido inicial. Después no vuelve a
-   * ejecutarse, aunque se vacíe una sección.
+   * Arranque en producción:
+   * - Con la base de datos recién creada (sin cuentas del panel ni libros) se carga el
+   *   contenido inicial. Después no vuelve a cargarse, aunque se vacíe una sección.
+   * - Si falta en el disco el archivo de alguna cubierta inicial, se repone.
    */
   onInit: async (payload) => {
     if (process.env.NODE_ENV !== 'production') return
+
+    if (!almacenPersistente()) {
+      payload.logger.warn(
+        'ALMACEN_DIR no está configurado: las imágenes y los PDFs que se suban se perderán en el próximo despliegue.',
+      )
+    }
 
     try {
       const [cuentas, libros] = await Promise.all([
@@ -94,13 +102,21 @@ export default buildConfig({
         payload.count({ collection: 'libros' }),
       ])
 
-      if (cuentas.totalDocs || libros.totalDocs) return
+      if (!cuentas.totalDocs && !libros.totalDocs) {
+        const { cargarContenidoInicial } = await import('./seed/cargar')
 
-      const { cargarContenidoInicial } = await import('./seed/cargar')
-
-      await cargarContenidoInicial(payload)
+        await cargarContenidoInicial(payload)
+      }
     } catch (error) {
       payload.logger.error({ err: error }, 'No se pudo cargar el contenido inicial.')
+    }
+
+    try {
+      const { reponerPortadasIniciales } = await import('./seed/restaurar')
+
+      await reponerPortadasIniciales(payload)
+    } catch (error) {
+      payload.logger.error({ err: error }, 'No se pudieron reponer las cubiertas iniciales.')
     }
   },
 })
