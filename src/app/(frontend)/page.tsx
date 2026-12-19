@@ -12,60 +12,27 @@ export const dynamic = 'force-dynamic'
 
 export default async function Inicio() {
   const [libros, agenda] = await Promise.all([obtenerLibros(), obtenerAgenda()])
-  const ultimo = libros.at(0)
   const proximos = agenda.slice(0, 3)
 
   return (
     <>
-      {/* Portada: la cubierta del último libro, compuesta como una Blanche. */}
-      <section className="px-6 pt-10 md:pt-16">
-        <MarcoBlanche className="aparecer mx-auto aspect-[140/205] w-full max-w-[27rem] [container-type:inline-size]">
-          <div className="flex h-full flex-col items-center px-[8cqw] pb-[10cqw] pt-[17cqw] text-center">
-            <p className="font-titulo text-[clamp(0.85rem,4.2cqw,1.2rem)] uppercase leading-snug tracking-[0.12em]">
-              Marta
-              <br />
-              Jiménez Serrano
-            </p>
-            {ultimo ? (
-              <>
-                <h1 className="mt-[14cqw] text-[clamp(1.8rem,10cqw,3rem)] leading-[1.05] text-carmin">
-                  {ultimo.titulo}
-                </h1>
-                <p className="mt-5 italic">
-                  {[ultimo.editorial, ultimo.anio].filter(Boolean).join(', ')}
-                </p>
-              </>
-            ) : (
-              <h1 className="mt-[14cqw] text-[clamp(1.8rem,10cqw,3rem)] leading-[1.05] text-carmin">
-                Escritora
-              </h1>
-            )}
-            <p aria-hidden="true" className="mt-auto font-titulo text-[2rem] italic leading-none">
-              mjs
-            </p>
-          </div>
-        </MarcoBlanche>
-        {ultimo ? (
-          <p className="mt-8 text-center">
-            <Link className="boton" href={`/libros/${ultimo.slug}`}>
-              El último libro
-            </Link>
-          </p>
-        ) : null}
-      </section>
-
-      {/* Presentación */}
-      <section className="mx-auto mt-24 grid max-w-pagina items-center gap-10 px-6 md:mt-32 md:grid-cols-[2fr_3fr] md:gap-16">
+      {/* Portada: la presentación de la autora con su foto. */}
+      <section className="aparecer mx-auto grid max-w-pagina items-center gap-10 px-6 pt-10 md:grid-cols-[2fr_3fr] md:gap-16 md:pt-16">
         <Image
           alt="Marta Jiménez Serrano en su despacho, apoyada sobre una pila de libros"
           className="foto-bn mx-auto w-full max-w-[22rem] md:max-w-none"
           height={1500}
+          priority
           sizes="(min-width: 48rem) 26rem, 22rem"
           src="/img/marta/despacho.jpg"
           width={1125}
         />
-        <div className="mx-auto max-w-lectura">
-          <p className="text-[1.15rem] leading-relaxed md:text-[1.25rem]">
+        <div className="mx-auto max-w-lectura text-center md:text-left">
+          <h1 className="text-[2.3rem] leading-[1.1] text-carmin md:text-[3rem]">
+            Marta Jiménez Serrano
+          </h1>
+          <hr className="filete mx-auto mt-6 md:mx-0" />
+          <p className="mt-8 text-[1.15rem] leading-relaxed md:text-[1.25rem]">
             Marta Jiménez Serrano (Madrid, 1990) es autora del poemario <em>La edad ligera</em>, de
             la novela <em>Los nombres propios</em>, del libro de relatos <em>No todo el mundo</em> y
             de <em>Oxígeno</em>. <em>Un matrimonio</em> (Alfaguara, 2027) es su último libro.
