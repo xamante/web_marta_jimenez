@@ -60,7 +60,7 @@ La web queda en `http://localhost:3000` y el panel en `http://localhost:3000/adm
 | Sección del panel              | Dónde se ve                                        |
 | ------------------------------ | -------------------------------------------------- |
 | Agenda                         | `/agenda` y la portada                             |
-| Libros                         | `/libros`, cada ficha y el destacado de portada    |
+| Libros                         | `/libros`, cada ficha y la portada                 |
 | Traducciones                   | `/libros` y la ficha del libro original            |
 | Antologías y libros colectivos | `/libros`                                          |
 | Imágenes                       | Cubiertas de libros y traducciones                 |
@@ -71,7 +71,7 @@ La web queda en `http://localhost:3000` y el panel en `http://localhost:3000/adm
 
 - **Al guardar, la web se actualiza sola.** Las consultas de `src/lib/datos.ts` se guardan en caché y los hooks de `src/hooks/revalidar.ts` la caducan con cada cambio.
 - **Agenda.** Cada evento lleva la hora local y la zona horaria del lugar. La web solo muestra los próximos: cada evento deja de verse solo al pasar su fecha, y sigue guardado en el panel.
-- **Libros.** Tienen borradores: «Guardar borrador» no cambia la web y «Publicar cambios» sí. El botón de vista previa abre la ficha con lo último guardado y solo funciona con sesión en el panel. El orden de la lista se cambia arrastrando; el primero es el destacado de la portada.
+- **Libros.** Tienen borradores: «Guardar borrador» no cambia la web y «Publicar cambios» sí. El botón de vista previa abre la ficha con lo último guardado y solo funciona con sesión en el panel. El orden de la lista se cambia arrastrando, y es el mismo en `/libros` y en la portada.
 - **Roles.** La autora gestiona el contenido, los mensajes y su propia cuenta. El técnico, además, crea usuarios y cambia sus roles.
 
 El contenido inicial y sus cubiertas están en `src/seed` y solo sirven para la primera carga.

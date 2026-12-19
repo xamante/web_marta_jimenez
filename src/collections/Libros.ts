@@ -26,7 +26,7 @@ export const Libros: CollectionConfig = {
     useAsTitle: 'titulo',
     defaultColumns: ['titulo', 'editorial', 'anio', '_status'],
     description:
-      'Arrastra las filas para cambiar el orden en la web. El primer libro de la lista es el que se destaca en la portada.',
+      'Arrastra las filas para cambiar el orden en la web: así aparecen en /libros y en la portada.',
     // Abre la ficha tal como quedará, también cuando el libro es un borrador.
     preview: (doc) =>
       typeof doc.slug === 'string' ? `/vista-previa?libro=${encodeURIComponent(doc.slug)}` : null,
