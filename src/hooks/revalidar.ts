@@ -1,5 +1,9 @@
 import { revalidateTag } from 'next/cache'
-import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
+import type {
+  CollectionAfterChangeHook,
+  CollectionAfterDeleteHook,
+  GlobalAfterChangeHook,
+} from 'payload'
 
 /**
  * Al guardar o borrar en el panel, caduca los datos en caché de la web para que el cambio
@@ -28,4 +32,19 @@ export function revalidar(...etiquetas: string[]) {
   }
 
   return { afterChange: [afterChange], afterDelete: [afterDelete] }
+}
+
+/** Lo mismo para los textos sueltos del panel (globales), que se guardan pero no se borran. */
+export function revalidarGlobal(...etiquetas: string[]) {
+  const afterChange: GlobalAfterChangeHook = ({ doc, req }) => {
+    if (!req.context.sinRevalidar) {
+      for (const etiqueta of etiquetas) {
+        revalidateTag(etiqueta, { expire: 0 })
+      }
+    }
+
+    return doc
+  }
+
+  return { afterChange: [afterChange] }
 }

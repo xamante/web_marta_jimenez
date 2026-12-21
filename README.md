@@ -68,10 +68,12 @@ La web queda en `http://localhost:3000` y el panel en `http://localhost:3000/adm
 | Matrículas y ventas            | Quién tiene acceso a qué curso                     |
 | Alumnado                       | Cuentas creadas en `/cuenta/registro`              |
 | Documentos                     | PDFs de las lecciones                              |
+| Biografía                      | La presentación de la portada y `/sobre-mi`        |
 
 - **Al guardar, la web se actualiza sola.** Las consultas de `src/lib/datos.ts` se guardan en caché y los hooks de `src/hooks/revalidar.ts` la caducan con cada cambio.
 - **Agenda.** Cada evento lleva la hora local y la zona horaria del lugar. La web solo muestra los próximos: cada evento deja de verse solo al pasar su fecha, y sigue guardado en el panel.
 - **Libros.** Tienen borradores: «Guardar borrador» no cambia la web y «Publicar cambios» sí. El botón de vista previa abre la ficha con lo último guardado y solo funciona con sesión en el panel. El orden de la lista se cambia arrastrando, y es el mismo en `/libros` y en la portada.
+- **Biografía.** Dos textos: la presentación breve de la portada y la biografía completa de `/sobre-mi`. Mientras no se guarden en el panel, la web usa el texto de partida de `src/content/biografia.ts`, que es también el que el panel propone la primera vez. Las fotos no se editan desde el panel.
 - **Roles.** La autora gestiona el contenido, los mensajes y su propia cuenta. El técnico, además, crea usuarios y cambia sus roles.
 
 El contenido inicial y sus cubiertas están en `src/seed` y solo sirven para la primera carga.

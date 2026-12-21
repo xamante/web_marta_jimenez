@@ -3,6 +3,7 @@ import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 
 import { zonaPorDefecto } from '@/collections/Eventos'
+import { biografiaInicial, presentacionInicial, tieneTexto } from '@/content/biografia'
 import type * as Panel from '@/payload-types'
 
 import type { Colaboracion, Evento, Imagen, Libro, Traduccion } from './tipos'
@@ -153,3 +154,20 @@ export async function obtenerAgenda(ahora = new Date()) {
 
   return eventos.filter((evento) => evento.fecha >= instante)
 }
+
+/**
+ * Textos de la biografía. Mientras no se hayan guardado en el panel, la web usa el texto
+ * de partida, que es el mismo que el panel propone al abrir «Biografía».
+ */
+export const obtenerBiografia = unstable_cache(
+  async () => {
+    const doc = await (await panel()).findGlobal({ slug: 'biografia', depth: 0 })
+
+    return {
+      presentacion: tieneTexto(doc.presentacion) ? doc.presentacion : presentacionInicial,
+      completa: tieneTexto(doc.completa) ? doc.completa : biografiaInicial,
+    }
+  },
+  ['biografia'],
+  { tags: ['biografia'] },
+)

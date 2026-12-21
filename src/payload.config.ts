@@ -18,6 +18,7 @@ import { Media } from './collections/Media'
 import { Mensajes } from './collections/Mensajes'
 import { Traducciones } from './collections/Traducciones'
 import { Users } from './collections/Users'
+import { Biografia } from './globals/Biografia'
 import { almacenPersistente } from './lib/almacen'
 import { migrations } from './migrations'
 
@@ -58,6 +59,7 @@ export default buildConfig({
     Mensajes,
     Users,
   ],
+  globals: [Biografia],
   // Con clave de Resend los correos se envían; sin ella, se escriben en la consola del servidor.
   email: process.env.RESEND_API_KEY
     ? resendAdapter({
