@@ -8,6 +8,7 @@ const accesos = [
   { href: '/admin/collections/libros/create', texto: 'Añadir un libro' },
   { href: '/admin/collections/eventos', texto: 'Ver la agenda' },
   { href: '/admin/collections/libros', texto: 'Ver los libros' },
+  { href: '/admin/globals/biografia', texto: 'Editar la biografía' },
 ]
 
 /** Cabecera del inicio del panel: saludo y accesos directos a lo que más se usa. */
@@ -18,8 +19,8 @@ export function Bienvenida({ user }: ServerProps) {
     <section className="bienvenida">
       <h1 className="bienvenida__titulo">{nombre ? `Hola, ${nombre}` : 'Hola'}</h1>
       <p className="bienvenida__texto">
-        Desde aquí se actualizan la agenda y los libros de la web. Los cambios se ven en la web nada
-        más guardar.
+        Desde aquí se actualizan la agenda, los libros y la biografía de la web. Los cambios se ven
+        en la web nada más guardar.
       </p>
       {/* Aviso para el técnico: sin disco persistente, lo que se suba se pierde al desplegar. */}
       {esTecnico(user ?? null) && !almacenPersistente() ? (

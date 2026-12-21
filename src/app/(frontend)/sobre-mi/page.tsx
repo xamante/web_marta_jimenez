@@ -1,9 +1,11 @@
+import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import { CabeceraPagina } from '@/components/CabeceraPagina'
 import { FormularioContacto } from '@/components/FormularioContacto'
 import { TituloSeccion } from '@/components/TituloSeccion'
+import { obtenerBiografia } from '@/lib/datos'
 
 export const metadata: Metadata = {
   title: 'Sobre mí',
@@ -11,7 +13,12 @@ export const metadata: Metadata = {
     'Biografía de Marta Jiménez Serrano (Madrid, 1990), autora de Un matrimonio, Oxígeno, No todo el mundo, Los nombres propios y La edad ligera.',
 }
 
-export default function SobreMi() {
+// La biografía se lee del panel en cada visita (con caché).
+export const dynamic = 'force-dynamic'
+
+export default async function SobreMi() {
+  const biografia = await obtenerBiografia()
+
   return (
     <>
       <CabeceraPagina titulo="Sobre mí" />
@@ -29,37 +36,8 @@ export default function SobreMi() {
           />
         </div>
 
-        <div className="mx-auto w-full max-w-lectura space-y-6">
-          <p>
-            Marta Jiménez Serrano (Madrid, 1990) es licenciada en Filología Hispánica y máster en
-            Estudios Literarios y Letras Modernas. Es autora del poemario <em>La edad ligera</em>{' '}
-            (2021), que fue accésit del Premio Adonáis 2020; de la novela{' '}
-            <em>Los nombres propios</em> (2021), que resultó finalista del premio Premier Roman de
-            Chambéry y fue seleccionada por <em>El Cultural</em> como uno de los mejores debuts del
-            año; del libro de relatos <em>No todo el mundo</em> (2023), que obtuvo el Premio
-            Nollegiu 2023 y fue finalista del Premio de las Librerías de Madrid y del Premio de
-            Literatura Open Bank de <em>Vanity Fair</em>, además de ser elegido como uno de los
-            libros del año por medios como <em>Babelia</em>, Cadena SER y RTVE; y de la novela de no
-            ficción <em>Oxígeno</em> (Alfaguara, 2026), que obtuvo el premio Un año de libros de El
-            Corte Inglés y fue seleccionada uno de los mejores libros del año por medios como{' '}
-            <em>Forbes</em> o <em>La Lectura</em>. Su obra ha sido traducida al italiano, al
-            portugués y al turco.
-          </p>
-          <p>
-            Ha trabajado como columnista en <em>La Lectura</em> (<em>El Mundo</em>) y como
-            colaboradora del programa de televisión <em>Ovejas eléctricas</em> (TVE), y ha conducido
-            secciones literarias de radio en RNE y en Cadena SER.
-          </p>
-          <p>
-            Obtuvo la beca de la residencia de escritores de la Cité des Arts (París) y fue
-            seleccionada por la FIL Guadalajara como una de las mejores autoras menores de cuarenta
-            años en su lista «26 en el 26». Actualmente vive en Madrid, donde imparte clases de
-            escritura creativa.
-          </p>
-          <p>
-            <em>Un matrimonio</em> (Alfaguara, 2027) es su último libro.
-          </p>
-        </div>
+        {/* Se edita en el panel, en «Biografía». */}
+        <RichText className="mx-auto w-full max-w-lectura [&>p+p]:mt-6" data={biografia.completa} />
       </section>
 
       <section className="mx-auto mt-24 grid max-w-pagina gap-6 px-6 sm:grid-cols-2 md:mt-32 md:gap-8">

@@ -1,3 +1,4 @@
+import { RichText } from '@payloadcms/richtext-lexical/react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -5,13 +6,17 @@ import { ListaAgenda } from '@/components/ListaAgenda'
 import { MarcoBlanche } from '@/components/MarcoBlanche'
 import { TarjetaLibro } from '@/components/TarjetaLibro'
 import { TituloSeccion } from '@/components/TituloSeccion'
-import { obtenerAgenda, obtenerLibros } from '@/lib/datos'
+import { obtenerAgenda, obtenerBiografia, obtenerLibros } from '@/lib/datos'
 
-// Lee del panel en cada visita (con caché), así la agenda y los libros están siempre al día.
+// Lee del panel en cada visita (con caché), así la agenda, los libros y la bio están al día.
 export const dynamic = 'force-dynamic'
 
 export default async function Inicio() {
-  const [libros, agenda] = await Promise.all([obtenerLibros(), obtenerAgenda()])
+  const [libros, agenda, biografia] = await Promise.all([
+    obtenerLibros(),
+    obtenerAgenda(),
+    obtenerBiografia(),
+  ])
   const proximos = agenda.slice(0, 3)
 
   return (
@@ -32,15 +37,11 @@ export default async function Inicio() {
             Marta Jiménez Serrano
           </h1>
           <hr className="filete mx-auto mt-6 md:mx-0" />
-          <p className="mt-8 text-[1.15rem] leading-relaxed md:text-[1.25rem]">
-            Marta Jiménez Serrano (Madrid, 1990) es autora del poemario <em>La edad ligera</em>, de
-            la novela <em>Los nombres propios</em>, del libro de relatos <em>No todo el mundo</em> y
-            de <em>Oxígeno</em>. <em>Un matrimonio</em> (Alfaguara, 2027) es su último libro.
-          </p>
-          <p className="mt-6">
-            Su obra ha sido traducida al italiano, al portugués y al turco. Vive en Madrid, donde
-            imparte clases de escritura creativa.
-          </p>
+          {/* Se edita en el panel, en «Biografía». El primer párrafo va algo más grande. */}
+          <RichText
+            className="mt-8 [&>p+p]:mt-6 [&>p:first-child]:text-[1.15rem] [&>p:first-child]:leading-relaxed md:[&>p:first-child]:text-[1.25rem]"
+            data={biografia.presentacion}
+          />
           <p className="mt-8">
             <Link className="versalitas" href="/sobre-mi">
               Sobre mí
