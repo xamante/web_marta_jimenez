@@ -14,6 +14,7 @@ const avisos: Record<string, string> = {
   'clave-cambiada': 'Contraseña cambiada. Ya puedes entrar con la nueva.',
   'correo-confirmado': 'Correo confirmado. Ya puedes entrar.',
   'cuenta-borrada': 'Tu cuenta y tus datos se han borrado.',
+  'sesion-cerrada': 'Has cerrado la sesión.',
 }
 
 type Props = {

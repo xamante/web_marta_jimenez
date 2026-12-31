@@ -175,7 +175,7 @@ export async function entrar(
 
 export async function salir() {
   await logout({ config })
-  redirect('/')
+  redirect('/cuenta/entrar?aviso=sesion-cerrada')
 }
 
 export async function pedirRecuperacion(

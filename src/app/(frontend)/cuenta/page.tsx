@@ -36,6 +36,15 @@ export default async function Cuenta({ searchParams }: Props) {
             Has entrado con una cuenta del panel, que puede ver todos los cursos. Las cuentas de
             alumnado se gestionan desde el <Link href="/admin">panel</Link>.
           </p>
+          <p className="mt-4">
+            Para ver la web como la ve una alumna o un alumno, cierra esta sesión y entra con una
+            cuenta de alumnado.
+          </p>
+          <form action={salir} className="mt-8">
+            <button className="boton cursor-pointer" type="submit">
+              Cerrar sesión
+            </button>
+          </form>
         </section>
       </>
     )
@@ -73,6 +82,11 @@ export default async function Cuenta({ searchParams }: Props) {
             Contraseña cambiada.
           </p>
         ) : null}
+        <form action={salir} className="mt-6">
+          <button className="boton cursor-pointer" type="submit">
+            Cerrar sesión
+          </button>
+        </form>
       </CabeceraPagina>
 
       <section aria-labelledby="mis-cursos" className="mx-auto mt-16 max-w-[46rem] px-6 md:mt-20">
@@ -143,14 +157,6 @@ export default async function Cuenta({ searchParams }: Props) {
           ]}
           prefijo="clave"
         />
-      </section>
-
-      <section className="mx-auto mt-24 max-w-[26rem] px-6 text-center md:mt-32">
-        <form action={salir}>
-          <button className="boton cursor-pointer" type="submit">
-            Cerrar sesión
-          </button>
-        </form>
       </section>
 
       <section aria-labelledby="borrar" className="mx-auto mt-24 max-w-[26rem] px-6 md:mt-32">
