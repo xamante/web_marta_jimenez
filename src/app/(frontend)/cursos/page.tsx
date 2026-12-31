@@ -2,10 +2,12 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { BarraSesion } from '@/components/BarraSesion'
 import { CabeceraPagina } from '@/components/CabeceraPagina'
 import { MarcoBlanche } from '@/components/MarcoBlanche'
 import { obtenerCursos } from '@/lib/cursos'
 import { precioLegible } from '@/lib/pagos'
+import { obtenerSesion } from '@/lib/sesion'
 
 export const metadata: Metadata = {
   title: 'Cursos',
@@ -16,10 +18,11 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic'
 
 export default async function Cursos() {
-  const cursos = await obtenerCursos()
+  const [cursos, sesion] = await Promise.all([obtenerCursos(), obtenerSesion()])
 
   return (
     <>
+      <BarraSesion sesion={sesion} />
       <CabeceraPagina etiqueta="Escritura creativa" titulo="Cursos">
         {cursos.length ? (
           <p>

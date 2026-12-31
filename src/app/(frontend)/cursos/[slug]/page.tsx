@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { AvisoVistaPrevia } from '@/components/AvisoVistaPrevia'
+import { BarraSesion } from '@/components/BarraSesion'
 import { FormularioCompra } from '@/components/FormularioCompra'
 import { MarcoBlanche } from '@/components/MarcoBlanche'
 import { TituloSeccion } from '@/components/TituloSeccion'
@@ -54,6 +55,7 @@ export default async function PaginaCurso({ params, searchParams }: Props) {
           tipo="curso"
         />
       ) : null}
+      <BarraSesion sesion={sesion} />
 
       <article>
         <header className="mx-auto flex max-w-lectura flex-col items-center px-6 pt-12 text-center md:pt-20">
